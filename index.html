@@ -3,15 +3,209 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121212">
   <title>Nitesh Poudel — Software Engineer</title>
-  <meta name="description" content="Portfolio of Nitesh Poudel, a software engineer building mobile products and dependable backends.">
+  <meta name="description" content="Nitesh Poudel is a full-stack software engineer working with Laravel, Vue.js, AWS, and native iOS and Android apps.">
   <link rel="canonical" href="https://niteshpoudel.com/">
-  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" href="favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://niteshpoudel.com/">
   <meta property="og:title" content="Nitesh Poudel — Software Engineer">
-  <meta property="og:image" content="https://niteshpoudel.com/og-nitesh-poudel.png">
+  <meta property="og:description" content="Nitesh Poudel is a full-stack software engineer working with Laravel, Vue.js, AWS, and native iOS and Android apps.">
+  <meta property="og:image" content="https://niteshpoudel.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nitesh Poudel, Software Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* Tokens */
+    :root {
+      color-scheme: dark;
+      --bg: #121212;
+      --fg: #ededed;          /* headings, links, focus: 16.0:1 */
+      --text: #d4d4d4;        /* body text: 12.6:1 */
+      --muted-text: #8f8f8f;  /* metadata: 5.8:1 */
+      --hairline: #2a2a2a;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --space-sm: 1.5rem;
+      --space-md: 3rem;
+      --section-gap: clamp(4rem, 10vw, 8rem);
+      --gutter: 12rem;
+      --measure: 38rem;
+    }
+
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: 400 1rem/1.6 var(--font); color: var(--text); background: var(--bg); }
+    h1, h2, h3, dl { margin: 0; }
+    h1, h2, h3 { color: var(--fg); font-weight: 700; line-height: 1.2; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -.02em; }
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.125rem; line-height: 1.4; }
+    a { color: var(--fg); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    code { color: var(--fg); overflow-wrap: anywhere; }
+    :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+    .skip { position: absolute; left: var(--space-sm); top: -4rem; padding: .75rem 1rem; color: var(--bg); background: var(--fg); font-weight: 700; }
+    .skip:focus { top: var(--space-sm); }
+
+    /* Layout: each row hangs its heading in a narrow left column and its content in a readable right column. */
+    .page { max-width: calc(var(--gutter) + var(--measure) + var(--space-md) + 2 * var(--space-sm)); margin: 0 auto; padding: 0 var(--space-sm); }
+    .row { display: grid; grid-template-columns: var(--gutter) minmax(0, var(--measure)); column-gap: var(--space-md); }
+    .stack > *, .entry > * { margin: 0; }
+    .stack > * + * { margin-top: var(--space-md); }
+    .entry > * + * { margin-top: .75rem; }
+
+    header { padding: 6rem 0 var(--section-gap); }
+    header h1 { grid-column: 1 / -1; padding-bottom: var(--space-sm); }
+    header p { margin: 0; color: var(--muted-text); }
+    main > section { padding-bottom: var(--section-gap); }
+    main > section:last-child { padding-bottom: var(--space-md); }
+    footer { padding: var(--space-sm) 0 var(--space-md); border-top: 1px solid var(--hairline); color: var(--muted-text); font-size: .875rem; }
+    footer p { margin: 0; }
+
+    /* Components */
+    .entry > .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: .25rem; color: var(--muted-text); font-size: .875rem; }
+    .entry ul { padding-left: 1.1rem; }
+    .entry li + li { margin-top: .35rem; }
+
+    .skills dt { color: var(--muted-text); font-size: .875rem; }
+    .skills dd { margin: 0; }
+    .skills dd + dt { margin-top: 1rem; }
+
+    .contact { display: grid; grid-template-columns: max-content 1fr; gap: .5rem var(--space-sm); }
+    .contact dt { color: var(--muted-text); }
+    .contact dd { margin: 0; }
+
+    /* Small screens: one column. */
+    @media (max-width: 47.99rem) {
+      :root { --section-gap: var(--space-md); }
+      .row { grid-template-columns: minmax(0, 1fr); }
+      .row > h2 { margin-bottom: 1rem; }
+      header { padding-top: var(--space-md); }
+      header h1 { padding-bottom: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Nitesh Poudel",
+      "jobTitle": "Software Engineer",
+      "url": "https://niteshpoudel.com/",
+      "email": "mailto:contact@niteshpoudel.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
+      "worksFor": { "@type": "Organization", "name": "Too Lost" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Kantipur Engineering College" },
+      "sameAs": ["https://github.com/mr-nitesh-poudel"]
+    }
+  </script>
 </head>
 <body>
-  <h1>Nitesh Poudel</h1>
-  <p>Software Engineer</p>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="page">
+    <header class="row">
+      <h1>Nitesh Poudel</h1>
+      <div>
+        <p>Software Engineer</p>
+        <p>Kathmandu, Nepal</p>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="row" aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <div class="stack">
+          <article class="entry">
+            <h3>Software Developer, Too Lost</h3>
+            <p class="meta"><span><time datetime="2024">2024</time> to present</span><span>Remote, New York</span></p>
+            <ul>
+              <li>Develop and maintain full-stack features for a music distribution platform that handles millions of requests, using Laravel (PHP) and Vue.js.</li>
+              <li>Build and optimize backend services and SQL queries across MySQL and PostgreSQL databases, using Redis caching to keep the platform fast under high traffic.</li>
+              <li>Implement and maintain payment integrations, ensuring secure and reliable transaction processing.</li>
+              <li>Deploy, monitor, and support applications on AWS cloud infrastructure.</li>
+              <li>Collaborate with product and engineering teams in a remote-first environment to ship features, bug fixes, and improvements on a daily basis.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <h3>App Developer, Code Mount Labs</h3>
+            <p class="meta"><span><time datetime="2022">2022</time> to <time datetime="2024">2024</time></span><span>Kathmandu, Nepal</span></p>
+            <ul>
+              <li>Developed and maintained native iOS and Android mobile applications for a social media platform.</li>
+              <li>Built iOS features using Swift and SwiftUI, including user profiles, feeds, and content sharing.</li>
+              <li>Integrated mobile apps with backend REST APIs to deliver reliable, real-time social features.</li>
+              <li>Shipped releases to the Apple App Store and Google Play Store, handling testing, debugging, and performance optimization.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="row" aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <div class="stack">
+          <article class="entry">
+            <h3>Bachelor's Degree in Electronics Engineering</h3>
+            <p class="meta"><span>Kantipur Engineering College, Kathmandu</span><span><time datetime="2024">2024</time></span></p>
+          </article>
+          <article class="entry">
+            <h3>AWS Certified Cloud Practitioner</h3>
+            <p class="meta"><span>Amazon Web Services</span></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="row" aria-labelledby="projects">
+        <h2 id="projects">Projects</h2>
+        <div class="stack">
+          <article class="entry">
+            <h3><a href="https://github.com/mr-nitesh-poudel/tui-tui">tui-tui</a></h3>
+            <p class="meta"><span>Rust, iroh, Tokio, Ratatui</span><span><time datetime="2026">2026</time></span></p>
+            <p>Peer-to-peer terminal chess and Wordle. Players connect with a short code, with no central server.</p>
+            <ul>
+              <li>Built serverless matchmaking with iroh and the Mainline DHT, secured with Argon2id and SPAKE2.</li>
+              <li>Added a Stockfish bot, game analysis, and in-game chat; shipped via Homebrew.</li>
+            </ul>
+            <p>Install: <code>brew install mr-nitesh-poudel/tap/tuitui</code></p>
+          </article>
+          <p>More of my work is on <a href="https://github.com/mr-nitesh-poudel">GitHub</a>.</p>
+        </div>
+      </section>
+
+      <section class="row" aria-labelledby="skills">
+        <h2 id="skills">Skills</h2>
+        <dl class="skills">
+          <dt>Languages</dt>
+          <dd>PHP, JavaScript, TypeScript, Swift, Rust, SQL</dd>
+          <dt>Frameworks</dt>
+          <dd>Laravel, Vue.js, React, Inertia.js, SwiftUI</dd>
+          <dt>Databases and caching</dt>
+          <dd>MySQL, PostgreSQL, Redis</dd>
+          <dt>Cloud</dt>
+          <dd>Amazon Web Services (AWS)</dd>
+          <dt>Areas</dt>
+          <dd>Full-stack web development, backend development, frontend development, payment integration, iOS and Android development</dd>
+        </dl>
+      </section>
+
+      <section class="row" aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <dl class="contact">
+          <dt>Email</dt>
+          <dd><a href="mailto:contact@niteshpoudel.com">contact@niteshpoudel.com</a></dd>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/mr-nitesh-poudel">mr-nitesh-poudel</a></dd>
+          <dt>Phone</dt>
+          <dd><a href="tel:+9779811088641">+977 9811088641</a></dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Nitesh Poudel</p>
+    </footer>
+  </div>
 </body>
 </html>

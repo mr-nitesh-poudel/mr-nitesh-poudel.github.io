@@ -19,10 +19,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
+      - name: Collect site files
+        run: mkdir _site && cp index.html favicon.ico og.png robots.txt sitemap.xml CNAME _site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
