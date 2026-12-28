@@ -1,0 +1,20 @@
+# Nitesh Poudel
+
+> Full-stack software engineer based in Kathmandu, Nepal, working with Laravel, Vue.js, AWS, Rust, and native iOS and Android applications.
+
+Nitesh Poudel is a Software Developer at Too Lost (remote, New York, 2024–present), building full-stack features for a high-traffic music distribution platform using Laravel (PHP), Vue.js, MySQL, PostgreSQL, Redis, and AWS. Previously, he worked as an App Developer at Code Mount Labs (2022–2024), shipping native iOS (Swift, SwiftUI) and Android apps. He holds a Bachelor's Degree in Electronics Engineering from Kantipur Engineering College (2024) and is an AWS Certified Cloud Practitioner.
+
+## Pages
+
+- [Portfolio & Resume](https://niteshpoudel.com/): Single-page overview of experience, education, projects, skills, and contact details.
+- [Sitemap](https://niteshpoudel.com/sitemap.xml): XML sitemap for niteshpoudel.com.
+
+## Projects
+
+- [tui-tui](https://github.com/mr-nitesh-poudel/tui-tui): Peer-to-peer terminal chess and Wordle built with Rust, iroh, Tokio, and Ratatui, featuring serverless matchmaking (Mainline DHT, Argon2id, SPAKE2), Stockfish bot, game analysis, and in-game chat.
+- [GitHub Profile](https://github.com/mr-nitesh-poudel): Open-source repositories and other work.
+
+## Contact
+
+- [Email](mailto:contact@niteshpoudel.com): contact@niteshpoudel.com
+- [GitHub](https://github.com/mr-nitesh-poudel): mr-nitesh-poudel
