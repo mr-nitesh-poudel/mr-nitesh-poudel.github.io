@@ -1,0 +1,24 @@
+.bo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.bo-canvas {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 480 / 360;
+  height: auto;
+  background: #121212;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.bo-canvas[data-state="playing"] {
+  cursor: ew-resize;
+}

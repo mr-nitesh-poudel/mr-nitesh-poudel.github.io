@@ -3,4 +3,55 @@
   <url>
     <loc>https://niteshpoudel.com/</loc>
   </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/tic-tac-toe/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/five-letters/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/2048/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/snake/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/minesweeper/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/lights-out/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/memory/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/pong/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/breakout/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/typing/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/reaction/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/games/life/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/notes/</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/notes/serverless-p2p-matchmaking-rust.html</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/notes/laravel-postgres-redis-high-traffic.html</loc>
+  </url>
+  <url>
+    <loc>https://niteshpoudel.com/notes/zero-dependency-games-strict-csp.html</loc>
+  </url>
 </urlset>

@@ -1,0 +1,91 @@
+# Nitesh Poudel
+
+> Full-stack software engineer based in Kathmandu, Nepal, working remotely with international teams across Laravel, Vue.js, SQL, Redis, AWS, payment integrations, native iOS and Android apps, and Rust CLI tools.
+
+## Positioning & Availability
+
+Nitesh Poudel is a full-stack software engineer based in Kathmandu, Nepal, working remotely with international teams. He specializes in building and maintaining production web applications with Laravel (PHP) and Vue.js, optimizing SQL databases (MySQL and PostgreSQL) and Redis caching under high traffic, integrating payment processing, operating services on AWS, shipping native iOS (Swift, SwiftUI) and Android apps, and building peer-to-peer Rust CLI tools.
+
+## Experience
+
+### Software Developer, Too Lost (2024–present)
+
+Remote, New York
+
+- Develop and maintain full-stack features for a music distribution platform that handles millions of requests, using Laravel (PHP) and Vue.js.
+- Build and optimize backend services and SQL queries across MySQL and PostgreSQL databases, using Redis caching to keep the platform fast under high traffic.
+- Implement and maintain payment integrations, ensuring secure and reliable transaction processing.
+- Deploy, monitor, and support applications on AWS cloud infrastructure.
+- Collaborate with product and engineering teams in a remote-first environment to ship features, bug fixes, and improvements on a daily basis.
+
+### App Developer, Code Mount Labs (2022–2024)
+
+Kathmandu, Nepal
+
+- Developed and maintained native iOS and Android mobile applications for a social media platform.
+- Built iOS features using Swift and SwiftUI, including user profiles, feeds, and content sharing.
+- Integrated mobile apps with backend REST APIs to deliver reliable, real-time social features.
+- Shipped releases to the Apple App Store and Google Play Store, handling testing, debugging, and performance optimization.
+
+## Education & Certifications
+
+- **Bachelor's Degree in Electronics Engineering** — Kantipur Engineering College, Kathmandu (2024)
+- **AWS Certified Cloud Practitioner** — Amazon Web Services
+
+## Projects
+
+### tui-tui (2026)
+
+- **Repository:** https://github.com/mr-nitesh-poudel/tui-tui
+- **Stack:** Rust, iroh, Tokio, Ratatui
+- **Install:** `brew install mr-nitesh-poudel/tap/tuitui`
+- **Overview:** Peer-to-peer terminal chess and Wordle where players connect with a short code, with no central server.
+- Built serverless matchmaking with iroh and the Mainline DHT, secured with Argon2id and SPAKE2.
+- Added a Stockfish bot, game analysis, and in-game chat; shipped via Homebrew.
+
+### Zero-Dependency Browser Games
+
+- **Hub:** https://niteshpoudel.com/games/
+- **Overview:** A collection of 12 minimalist, zero-build, zero-dependency browser games built with vanilla HTML, CSS, and native ES modules under a shared shell (`games/shared/`).
+
+#### Puzzle & Logic
+
+- [Tic-Tac-Toe](https://niteshpoudel.com/games/tic-tac-toe/): Two-player local mode or play against a Minimax AI with Easy and Unbeatable levels.
+- [Five Letters](https://niteshpoudel.com/games/five-letters/): Guess the hidden 5-letter word in six tries. Includes Daily and Unlimited modes.
+- [Minesweeper](https://niteshpoudel.com/games/minesweeper/): Classic mine-clearing grid with Beginner, Intermediate, and Expert boards.
+- [2048](https://niteshpoudel.com/games/2048/): Slide and merge matching tiles on a 4×4 grid to reach 2048.
+- [Lights Out](https://niteshpoudel.com/games/lights-out/): Toggle a 5×5 grid of lights and their orthogonal neighbors until all are dark.
+- [Memory Match](https://niteshpoudel.com/games/memory/): Flip minimalist symbol cards to match all pairs in as few moves as possible.
+
+#### Classic Arcade
+
+- [Snake](https://niteshpoudel.com/games/snake/): Guide the snake across a monochrome grid, collect food, and avoid collisions.
+- [Pong](https://niteshpoudel.com/games/pong/): Retro paddle tennis against an adaptive AI opponent. First to 7 wins.
+- [Breakout](https://niteshpoudel.com/games/breakout/): Clear rows of bricks with angled paddle rebounds and multiple stages.
+
+#### Dev & Interactive Toys
+
+- [Typing Test](https://niteshpoudel.com/games/typing/): Measure your typing speed (WPM) and accuracy on plain words or code snippets.
+- [Reaction Time](https://niteshpoudel.com/games/reaction/): Five-round millisecond reflex benchmark tracking average and personal best.
+- [Game of Life](https://niteshpoudel.com/games/life/): Conway's cellular automaton sandbox with drawing tools, speed control, and presets.
+
+## Technical Notes
+
+- [All Notes](https://niteshpoudel.com/notes/): Index of technical writing on niteshpoudel.com.
+- [Serverless P2P Matchmaking in Rust with iroh and SPAKE2](https://niteshpoudel.com/notes/serverless-p2p-matchmaking-rust.html): Covers how `tui-tui` connects players using a short code via iroh, the Mainline DHT, Argon2id, and SPAKE2 with no central server.
+- [Keeping Laravel, SQL, and Redis Fast Under High Traffic](https://niteshpoudel.com/notes/laravel-postgres-redis-high-traffic.html): Covers backend service design, SQL query optimization across MySQL and PostgreSQL, and Redis caching for high-traffic Laravel applications.
+- [Building 12 Zero-Dependency Browser Games Under Strict CSP](https://niteshpoudel.com/notes/zero-dependency-games-strict-csp.html): Covers structuring 12 vanilla HTML, CSS, and ES module browser games with Trusted-Types-safe DOM helpers and no inline JavaScript.
+
+## Skills
+
+- **Languages:** PHP, JavaScript, TypeScript, Swift, Rust, SQL
+- **Frameworks:** Laravel, Vue.js, React, Inertia.js, SwiftUI
+- **Databases & Caching:** MySQL, PostgreSQL, Redis
+- **Cloud:** Amazon Web Services (AWS)
+- **Areas:** Full-stack web development, backend development, frontend development, payment integration, iOS and Android development
+
+## Contact
+
+- **Email:** contact@niteshpoudel.com
+- **GitHub:** https://github.com/mr-nitesh-poudel
+- **Homepage:** https://niteshpoudel.com/

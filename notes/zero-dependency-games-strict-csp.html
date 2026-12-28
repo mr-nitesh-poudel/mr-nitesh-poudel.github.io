@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121212">
+  <title>Zero-Dependency Browser Games Under a Strict CSP — Nitesh Poudel</title>
+  <meta name="description" content="How the 12 browser games on niteshpoudel.com ship with zero build step, zero frameworks, scoped Cloudflare Pages CSP headers, Trusted-Types-safe DOM helpers, and a single-registry module contract.">
+  <link rel="canonical" href="https://niteshpoudel.com/notes/zero-dependency-games-strict-csp.html">
+  <link rel="icon" href="../favicon.ico">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://niteshpoudel.com/notes/zero-dependency-games-strict-csp.html">
+  <meta property="og:title" content="Zero-Dependency Browser Games Under a Strict CSP">
+  <meta property="og:description" content="How 12 vanilla ES-module browser games run under a strict Content Security Policy and Trusted Types without a build step or framework.">
+  <meta property="og:image" content="https://niteshpoudel.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zero-Dependency Browser Games Under a Strict CSP by Nitesh Poudel">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* Tokens */
+    :root {
+      color-scheme: dark;
+      --bg: #121212;
+      --fg: #ededed;          /* headings, links, focus: 16.0:1 */
+      --text: #d4d4d4;        /* body text: 12.6:1 */
+      --muted-text: #8f8f8f;  /* metadata: 5.8:1 */
+      --hairline: #2a2a2a;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --space-sm: 1.5rem;
+      --space-md: 3rem;
+      --section-gap: clamp(3rem, 7vw, 5rem);
+      --gutter: 12rem;
+      --measure: 38rem;
+    }
+
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: 400 1rem/1.6 var(--font); color: var(--text); background: var(--bg); }
+    h1, h2, h3 { margin: 0; color: var(--fg); font-weight: 700; line-height: 1.25; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.02em; }
+    h2 { font-size: 1.375rem; margin-top: 2.5rem; margin-bottom: .75rem; }
+    p { margin: 0; }
+    p + p { margin-top: 1rem; }
+    ul { margin: 1rem 0 0; padding-left: 1.25rem; }
+    li + li { margin-top: .4rem; }
+    a { color: var(--fg); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    code { color: var(--fg); font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
+    pre { margin: 1rem 0 0; padding: 1rem 1.25rem; border: 1px solid var(--hairline); overflow-x: auto; font: 400 .875rem/1.5 var(--mono); color: var(--fg); }
+    pre code { font-size: inherit; overflow-wrap: normal; }
+    :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+    .skip { position: absolute; left: var(--space-sm); top: -4rem; padding: .75rem 1rem; color: var(--bg); background: var(--fg); font-weight: 700; }
+    .skip:focus { top: var(--space-sm); }
+
+    /* Layout */
+    .page { max-width: calc(var(--gutter) + var(--measure) + var(--space-md) + 2 * var(--space-sm)); margin: 0 auto; padding: 0 var(--space-sm); }
+    .row { display: grid; grid-template-columns: var(--gutter) minmax(0, var(--measure)); column-gap: var(--space-md); }
+    .top-nav { padding-top: var(--space-md); font-size: .875rem; }
+    .top-nav a { color: var(--muted-text); text-decoration: none; }
+    .top-nav a:hover { color: var(--fg); text-decoration: underline; }
+
+    header { padding: var(--space-sm) 0 var(--space-md); }
+    header h1 { grid-column: 1 / -1; padding-bottom: .75rem; }
+    header .meta { grid-column: 1 / -1; color: var(--muted-text); font-size: .875rem; }
+
+    main { padding-bottom: var(--section-gap); }
+    .article { grid-column: 2; }
+    .article > :first-child { margin-top: 0; }
+    .lead { font-size: 1.0625rem; color: var(--fg); }
+
+    .note-end { margin-top: 2.5rem; padding-top: var(--space-sm); border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; font-size: .875rem; color: var(--muted-text); }
+
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding: var(--space-sm) 0 var(--space-md); border-top: 1px solid var(--hairline); color: var(--muted-text); font-size: .875rem; }
+    footer p { margin: 0; }
+    footer a { color: inherit; }
+
+    /* Small screens: one column. */
+    @media (max-width: 47.99rem) {
+      .row { grid-template-columns: minmax(0, 1fr); }
+      .article { grid-column: 1; }
+      .top-nav { padding-top: var(--space-sm); }
+    }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Zero-Dependency Browser Games Under a Strict CSP",
+      "description": "How the 12 browser games at niteshpoudel.com/games/ are structured with zero build step and zero frameworks while passing strict Content Security Policy and Trusted Types checks.",
+      "url": "https://niteshpoudel.com/notes/zero-dependency-games-strict-csp.html",
+      "author": { "@id": "https://niteshpoudel.com/#person" },
+      "about": [
+        "Content Security Policy",
+        "Trusted Types",
+        "Cloudflare Pages",
+        "ES Modules",
+        "Vanilla JavaScript",
+        "Web Security"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="page">
+    <nav class="top-nav" aria-label="Breadcrumb">
+      <a href="./">&lt; Notes</a>
+    </nav>
+
+    <header class="row">
+      <h1>Zero-Dependency Browser Games Under a Strict CSP</h1>
+      <p class="meta">Engineering note · Architecture &amp; security</p>
+    </header>
+
+    <main id="main" class="row" tabindex="-1">
+      <article class="article">
+        <p class="lead">The <a href="../games/">games section</a> hosts 12 playable browser games—from Tic-Tac-Toe and Minesweeper to Snake, Pong, Breakout, and Conway’s Game of Life—with no bundler, no package manager, and no framework. Every file ships straight to Cloudflare Pages as plain HTML, CSS, and native ES modules while keeping the root site locked down to <code>script-src 'none'</code>.</p>
+
+        <h2>1. Detaching the CSP in Cloudflare Pages <code>_headers</code></h2>
+        <p>By default, Cloudflare Pages combines matching header rules rather than replacing them. If <code>/*</code> sets <code>script-src 'none'</code> and <code>/games/*</code> declares <code>script-src 'self'</code>, the browser enforces both policies and blocks every script.</p>
+        <p>The fix is the <code>!</code> detachment directive in <code>_headers</code>. The root site, portfolio, and notes keep zero executable JavaScript and inline styles, while <code>/games</code> and <code>/games/*</code> strip the inherited header and apply a dedicated policy with external stylesheets, self-hosted scripts, and Trusted Types:</p>
+        <pre><code>/*
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'
+
+/games/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'</code></pre>
+        <p>Neither scope allows <code>'unsafe-inline'</code> or <code>'unsafe-eval'</code> scripts. Every game runs under <code>require-trusted-types-for 'script'</code> and passes Lighthouse security checks without per-file hashes or nonces.</p>
+
+        <h2>2. Zero-inline-JS bootstrapping</h2>
+        <p>Without inline scripts, a game page cannot call an initialization snippet inside its HTML. Instead, each game declares a mount container with a <code>data-game</code> attribute—such as <code>&lt;div id="app" data-game="minesweeper"&gt;</code>—and loads a single shared module, <code>games/shared/boot.js</code>.</p>
+        <p>At runtime, <code>boot.js</code> reads <code>container.dataset.game</code>, validates it against <code>/^[a-z0-9_-]+$/</code> to prevent path traversal, looks up its metadata from <code>games/registry.js</code>, and dynamically imports <code>../${slug}/game.js</code>. If the module exports a <code>mount</code> function, it hands control to the shared shell; otherwise it renders a clean fallback error inside the same layout.</p>
+
+        <h2>3. Trusted-Types-safe DOM helpers</h2>
+        <p>With <code>require-trusted-types-for 'script'</code> active, assigning strings to <code>innerHTML</code> or similar DOM sinks throws a runtime <code>TypeError</code>. Rather than registering a custom Trusted Types policy to sanitize HTML strings, the codebase avoids string-based sinks altogether.</p>
+        <p><code>games/shared/dom.js</code> exposes two tiny primitives:</p>
+        <ul>
+          <li><code>el(tag, attrs, ...children)</code> creates elements with <code>document.createElement</code>, sets attributes or <code>dataset</code> entries explicitly, attaches event listeners via <code>addEventListener</code>, and converts primitive children to <code>document.createTextNode</code> nodes.</li>
+          <li><code>clear(node)</code> empties a container using <code>node.replaceChildren()</code> instead of <code>innerHTML = ''</code>.</li>
+        </ul>
+        <p>Because the DOM is built from typed nodes and text nodes, XSS via markup injection is structurally impossible across all 12 games.</p>
+
+        <h2>4. The <code>mount(root, api)</code> contract and single registry</h2>
+        <p>Each game module only implements game logic. The shared shell in <code>games/shared/shell.js</code> renders the header, score bar, toolbar, accessible <code>aria-live="polite"</code> status line, and Restart/Mute controls, then calls <code>mount(root, api)</code> with a scoped toolkit: <code>el</code>, <code>clear</code>, <code>setStatus</code>, <code>setScore</code>, <code>setBest</code>/<code>getBest</code>, namespaced <code>storage</code>, Web Audio <code>sound</code>, <code>addControls</code>, <code>onReset</code>, <code>onKeys</code>, <code>onSwipe</code>, and <code>onCleanup</code>.</p>
+        <p>All metadata lives in <code>games/registry.js</code>, which defines the three categories (<code>puzzle</code>, <code>arcade</code>, <code>toys</code>) and all 12 game entries. Both the <code>/games/</code> hub (<code>games/shared/hub.js</code>) and individual game shells read from that single module, so adding a new game requires copying <code>games/_template/</code>, implementing <code>mount(root, api)</code>, and adding one entry to the registry.</p>
+
+        <div class="note-end">
+          <a href="./">&lt; Notes</a>
+          <a href="../games/">Explore the 12 games</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <p>© 2026 Nitesh Poudel</p>
+      <a href="../games/">Games</a>
+    </footer>
+  </div>
+</body>
+</html>

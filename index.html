@@ -61,10 +61,12 @@
     header { padding: 6rem 0 var(--section-gap); }
     header h1 { grid-column: 1 / -1; padding-bottom: var(--space-sm); }
     header p { margin: 0; color: var(--muted-text); }
+    header .summary { color: var(--muted-text); max-width: var(--measure); }
     main > section { padding-bottom: var(--section-gap); }
     main > section:last-child { padding-bottom: var(--space-md); }
-    footer { padding: var(--space-sm) 0 var(--space-md); border-top: 1px solid var(--hairline); color: var(--muted-text); font-size: .875rem; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding: var(--space-sm) 0 var(--space-md); border-top: 1px solid var(--hairline); color: var(--muted-text); font-size: .875rem; }
     footer p { margin: 0; }
+    footer a { color: inherit; }
 
     /* Components */
     .entry > .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: .25rem; color: var(--muted-text); font-size: .875rem; }
@@ -86,21 +88,69 @@
       .row > h2 { margin-bottom: 1rem; }
       header { padding-top: var(--space-md); }
       header h1 { padding-bottom: 1rem; }
+      header .summary { margin-top: .75rem; }
     }
   </style>
   <!--email_off-->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Nitesh Poudel",
-      "jobTitle": "Software Engineer",
-      "url": "https://niteshpoudel.com/",
-      "email": "mailto:contact@niteshpoudel.com",
-      "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
-      "worksFor": { "@type": "Organization", "name": "Too Lost" },
-      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Kantipur Engineering College" },
-      "sameAs": ["https://github.com/mr-nitesh-poudel"]
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://niteshpoudel.com/#person",
+          "name": "Nitesh Poudel",
+          "jobTitle": "Software Engineer",
+          "description": "Full-stack software engineer working with Laravel, Vue.js, SQL, Redis, AWS, native iOS and Android apps, and Rust CLI tooling.",
+          "url": "https://niteshpoudel.com/",
+          "image": "https://niteshpoudel.com/og.png",
+          "email": "mailto:contact@niteshpoudel.com",
+          "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
+          "worksFor": { "@type": "Organization", "name": "Too Lost" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "Kantipur Engineering College" },
+          "hasCredential": {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AWS Certified Cloud Practitioner",
+            "recognizedBy": { "@type": "Organization", "name": "Amazon Web Services" }
+          },
+          "knowsAbout": [
+            "Laravel",
+            "PHP",
+            "Vue.js",
+            "JavaScript",
+            "TypeScript",
+            "React",
+            "Inertia.js",
+            "Swift",
+            "SwiftUI",
+            "Rust",
+            "SQL",
+            "MySQL",
+            "PostgreSQL",
+            "Redis",
+            "Amazon Web Services",
+            "Full-Stack Web Development",
+            "Payment Integration",
+            "iOS and Android Development"
+          ],
+          "sameAs": ["https://github.com/mr-nitesh-poudel"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://niteshpoudel.com/#website",
+          "url": "https://niteshpoudel.com/",
+          "name": "Nitesh Poudel — Software Engineer",
+          "author": { "@id": "https://niteshpoudel.com/#person" }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "tui-tui",
+          "codeRepository": "https://github.com/mr-nitesh-poudel/tui-tui",
+          "programmingLanguage": "Rust",
+          "description": "Peer-to-peer terminal chess and Wordle with serverless matchmaking via iroh and Mainline DHT, secured with Argon2id and SPAKE2.",
+          "author": { "@id": "https://niteshpoudel.com/#person" }
+        }
+      ]
     }
   </script>
   <!--/email_off-->
@@ -115,6 +165,7 @@
         <p>Software Engineer</p>
         <p>Kathmandu, Nepal</p>
       </div>
+      <p class="summary">Full-stack software engineer focused on high-traffic Laravel and Vue.js backends, payment integrations, AWS infrastructure, native mobile apps, and Rust CLI tooling, working remotely with international teams.</p>
     </header>
 
     <main id="main" tabindex="-1">
@@ -176,6 +227,20 @@
         </div>
       </section>
 
+      <section class="row" aria-labelledby="writing">
+        <h2 id="writing">Writing</h2>
+        <div class="stack">
+          <div class="entry">
+            <ul>
+              <li><a href="notes/serverless-p2p-matchmaking-rust.html">Serverless P2P Matchmaking in Rust with iroh and SPAKE2</a></li>
+              <li><a href="notes/laravel-postgres-redis-high-traffic.html">Keeping Laravel, SQL, and Redis Fast Under High Traffic</a></li>
+              <li><a href="notes/zero-dependency-games-strict-csp.html">Building 12 Zero-Dependency Browser Games Under Strict CSP</a></li>
+            </ul>
+          </div>
+          <p><a href="notes/">All notes</a></p>
+        </div>
+      </section>
+
       <section class="row" aria-labelledby="skills">
         <h2 id="skills">Skills</h2>
         <dl class="skills">
@@ -207,6 +272,7 @@
 
     <footer>
       <p>© 2026 Nitesh Poudel</p>
+      <a href="games/">Games</a>
     </footer>
   </div>
 </body>

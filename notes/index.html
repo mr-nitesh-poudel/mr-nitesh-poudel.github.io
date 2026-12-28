@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121212">
+  <title>Notes — Nitesh Poudel</title>
+  <meta name="description" content="Engineering notes on peer-to-peer Rust networking, high-traffic Laravel and SQL backends, and zero-dependency browser games.">
+  <link rel="canonical" href="https://niteshpoudel.com/notes/">
+  <link rel="icon" href="../favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://niteshpoudel.com/notes/">
+  <meta property="og:title" content="Notes — Nitesh Poudel">
+  <meta property="og:description" content="Engineering notes on peer-to-peer Rust networking, high-traffic Laravel and SQL backends, and zero-dependency browser games.">
+  <meta property="og:image" content="https://niteshpoudel.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nitesh Poudel — Engineering Notes">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* Tokens */
+    :root {
+      color-scheme: dark;
+      --bg: #121212;
+      --fg: #ededed;          /* headings, links, focus: 16.0:1 */
+      --text: #d4d4d4;        /* body text: 12.6:1 */
+      --muted-text: #8f8f8f;  /* metadata: 5.8:1 */
+      --hairline: #2a2a2a;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --space-sm: 1.5rem;
+      --space-md: 3rem;
+      --measure: 38rem;
+    }
+
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: 400 1rem/1.6 var(--font); color: var(--text); background: var(--bg); }
+    h1, h2 { margin: 0; color: var(--fg); font-weight: 700; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.02em; }
+    h2 { font-size: 1.125rem; line-height: 1.4; }
+    a { color: var(--fg); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+    .skip { position: absolute; left: var(--space-sm); top: -4rem; padding: .75rem 1rem; color: var(--bg); background: var(--fg); font-weight: 700; }
+    .skip:focus { top: var(--space-sm); }
+
+    /* Layout */
+    .page { max-width: calc(var(--measure) + 2 * var(--space-sm)); margin: 0 auto; padding: 0 var(--space-sm); }
+    header { padding: var(--space-md) 0 var(--space-sm); }
+    header .crumb { margin: 0 0 1rem; font-size: .875rem; color: var(--muted-text); }
+    header .crumb a { color: inherit; }
+    header .intro { margin: .75rem 0 0; color: var(--muted-text); }
+
+    main { padding: var(--space-sm) 0 var(--space-md); }
+    .notes { list-style: none; margin: 0; padding: 0; }
+    .notes li { padding: var(--space-sm) 0; border-top: 1px solid var(--hairline); }
+    .notes li:last-child { border-bottom: 1px solid var(--hairline); }
+    .notes p { margin: .5rem 0 0; color: var(--text); }
+    .notes .meta { margin-top: .35rem; color: var(--muted-text); font-size: .875rem; }
+
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding: var(--space-sm) 0 var(--space-md); border-top: 1px solid var(--hairline); color: var(--muted-text); font-size: .875rem; }
+    footer p { margin: 0; }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="page">
+    <header>
+      <p class="crumb"><a href="../">&lt; Nitesh Poudel</a></p>
+      <h1>Notes</h1>
+      <p class="intro">Short write-ups on systems, backend work, and small things I have built.</p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <ul class="notes">
+        <li>
+          <h2><a href="serverless-p2p-matchmaking-rust.html">Serverless P2P Matchmaking in Rust with iroh and SPAKE2</a></h2>
+          <p class="meta">Rust, iroh, Mainline DHT, Argon2id, SPAKE2</p>
+          <p>How tui-tui pairs two terminal players with a short code and zero central server, backed by Tokio, Ratatui, and local Stockfish analysis.</p>
+        </li>
+        <li>
+          <h2><a href="laravel-postgres-redis-high-traffic.html">Keeping Laravel, SQL, and Redis Fast Under High Traffic</a></h2>
+          <p class="meta">Laravel, MySQL, PostgreSQL, Redis, AWS</p>
+          <p>Practical patterns for eliminating N+1 queries, avoiding Redis stampedes, handling payment webhooks idempotently, and staying observable on AWS.</p>
+        </li>
+        <li>
+          <h2><a href="zero-dependency-games-strict-csp.html">Building 12 Zero-Dependency Browser Games Under Strict CSP</a></h2>
+          <p class="meta">HTML, CSS, JavaScript, CSP</p>
+          <p>Designing a small collection of self-contained browser games with no frameworks, build steps, or inline scripts under a strict content security policy.</p>
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      <p>© 2026 Nitesh Poudel</p>
+      <a href="../games/">Games</a>
+    </footer>
+  </div>
+</body>
+</html>

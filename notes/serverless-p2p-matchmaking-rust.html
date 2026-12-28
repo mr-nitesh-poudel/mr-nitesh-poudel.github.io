@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121212">
+  <title>Serverless P2P Matchmaking in Rust with iroh and SPAKE2 — Nitesh Poudel</title>
+  <meta name="description" content="How tui-tui pairs two terminal players with a short code and no central matchmaking server using iroh, Mainline DHT, Argon2id, SPAKE2, Tokio, and Ratatui.">
+  <link rel="canonical" href="https://niteshpoudel.com/notes/serverless-p2p-matchmaking-rust.html">
+  <link rel="icon" href="../favicon.ico">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://niteshpoudel.com/notes/serverless-p2p-matchmaking-rust.html">
+  <meta property="og:title" content="Serverless P2P Matchmaking in Rust with iroh and SPAKE2">
+  <meta property="og:description" content="How tui-tui pairs two terminal players with a short code and no central matchmaking server using iroh, Mainline DHT, Argon2id, SPAKE2, Tokio, and Ratatui.">
+  <meta property="og:image" content="https://niteshpoudel.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Serverless P2P Matchmaking in Rust with iroh and SPAKE2">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* Tokens */
+    :root {
+      color-scheme: dark;
+      --bg: #121212;
+      --fg: #ededed;          /* headings, links, focus: 16.0:1 */
+      --text: #d4d4d4;        /* body text: 12.6:1 */
+      --muted-text: #8f8f8f;  /* metadata: 5.8:1 */
+      --hairline: #2a2a2a;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --space-sm: 1.5rem;
+      --space-md: 3rem;
+      --measure: 38rem;
+    }
+
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: 400 1rem/1.6 var(--font); color: var(--text); background: var(--bg); }
+    h1, h2, h3 { margin: 0; color: var(--fg); font-weight: 700; line-height: 1.25; }
+    h1 { font-size: clamp(1.75rem, 4.5vw, 2.5rem); letter-spacing: -.02em; }
+    h2 { font-size: 1.25rem; margin-top: 2.25rem; }
+    p { margin: 1rem 0 0; }
+    ul { margin: .75rem 0 0; padding-left: 1.2rem; }
+    li + li { margin-top: .4rem; }
+    a { color: var(--fg); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    code { color: var(--fg); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
+    pre { margin: 1.25rem 0 0; padding: 1rem; border: 1px solid var(--hairline); overflow-x: auto; font-size: .875rem; line-height: 1.5; }
+    pre code { color: var(--text); overflow-wrap: normal; }
+    :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+    .skip { position: absolute; left: var(--space-sm); top: -4rem; padding: .75rem 1rem; color: var(--bg); background: var(--fg); font-weight: 700; }
+    .skip:focus { top: var(--space-sm); }
+
+    /* Layout */
+    .page { max-width: calc(var(--measure) + 2 * var(--space-sm)); margin: 0 auto; padding: 0 var(--space-sm); }
+    header { padding: var(--space-md) 0 var(--space-sm); border-bottom: 1px solid var(--hairline); }
+    header .crumb { margin: 0 0 1.25rem; font-size: .875rem; color: var(--muted-text); }
+    header .crumb a { color: inherit; }
+    header .meta { margin: .75rem 0 0; font-size: .875rem; color: var(--muted-text); }
+
+    main { padding: .5rem 0 var(--space-md); }
+    .outro { margin-top: 2.25rem; padding-top: var(--space-sm); border-top: 1px solid var(--hairline); color: var(--muted-text); font-size: .9375rem; }
+
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding: var(--space-sm) 0 var(--space-md); border-top: 1px solid var(--hairline); color: var(--muted-text); font-size: .875rem; }
+    footer p { margin: 0; }
+    footer a { color: inherit; }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Serverless P2P Matchmaking in Rust with iroh and SPAKE2",
+      "description": "How tui-tui pairs two terminal players with a short code and no central matchmaking server using iroh, Mainline DHT, Argon2id, SPAKE2, Tokio, and Ratatui.",
+      "url": "https://niteshpoudel.com/notes/serverless-p2p-matchmaking-rust.html",
+      "author": { "@id": "https://niteshpoudel.com/#person" },
+      "about": ["Rust", "iroh", "Mainline DHT", "Argon2id", "SPAKE2", "Tokio", "Ratatui", "Peer-to-peer networking", "Stockfish"]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="page">
+    <header>
+      <p class="crumb"><a href="./">&lt; Notes</a></p>
+      <h1>Serverless P2P Matchmaking in Rust with iroh and SPAKE2</h1>
+      <p class="meta">Rust, iroh, Tokio, Ratatui · <a href="https://github.com/mr-nitesh-poudel/tui-tui">tui-tui on GitHub</a></p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <p>Most multiplayer games start with a central matchmaking server. Even for a two-player terminal game like chess or Wordle, someone ends up paying for hosting, handling WebSocket state, worrying about downtime, and keeping an API alive long after the weekend project is over. When I built <a href="https://github.com/mr-nitesh-poudel/tui-tui">tui-tui</a>, I wanted a simpler contract: two people open their terminals, exchange a short code, and play directly.</p>
+
+      <h2>Why avoid a central matchmaking server</h2>
+      <p>A central server solves two problems: discovery (how do two peers find each other?) and connectivity (how do they talk across NATs and firewalls?). For a small CLI tool distributed over Homebrew, running dedicated infrastructure just to broker a handful of game sessions is a poor trade-off. If the server goes down, nobody can play a game that logically only needs two machines.</p>
+      <p>By pushing discovery and transport down to peer-to-peer primitives, the binary stays self-contained. There are no accounts, no lobby databases, and nothing to keep running on a VPS.</p>
+
+      <h2>Discovery with Mainline DHT and transport with iroh</h2>
+      <p>The pairing flow starts with a human-friendly short code shared out-of-band (for example over chat). Rather than asking a central API which room code maps to which IP address, tui-tui uses the Mainline DHT for decentralized rendezvous alongside <code>iroh</code> for establishing the peer-to-peer connection.</p>
+      <p><code>iroh</code> handles the hard networking parts—QUIC-based direct connections, NAT traversal, and relay fallback when two peers sit behind stubborn firewalls—so the application layer only deals with bidirectional streams of game messages. Once the connection is established, moves and in-game chat messages flow directly between the two terminals without touching a game server I own.</p>
+
+      <h2>Hardening short codes with Argon2id and SPAKE2</h2>
+      <p>Short pairing codes are convenient to read aloud or paste into a message, which also makes them inherently low-entropy. Putting a raw short code into a public DHT or treating it as a symmetric key would invite guessing and offline brute-force attempts.</p>
+      <p>To keep pairing safe without sacrificing UX, tui-tui separates discovery from authentication:</p>
+      <ul>
+        <li><strong>Memory-hard key derivation (Argon2id):</strong> slows down offline guessing attempts against the short code before it is turned into key material.</li>
+        <li><strong>Password-authenticated key exchange (SPAKE2):</strong> lets both peers prove they know the same shared code and derive a fresh session key without ever transmitting the code itself over the wire.</li>
+      </ul>
+      <p>Because SPAKE2 is a PAKE, an eavesdropper or opportunistic node on the network cannot learn the code from the handshake, and an active attacker only gets one online guess per attempt.</p>
+
+      <h2>Keeping the terminal UI responsive with Tokio and Ratatui</h2>
+      <p>Network I/O, game timers, chat input, and optional engine analysis all happen concurrently. In Rust, <code>Tokio</code> gives a clean async runtime for driving <code>iroh</code> streams, reading keyboard events, and coordinating state updates through channels so the <code>Ratatui</code> render loop never blocks waiting for a packet.</p>
+      <p>Separating rendering from networking also makes it straightforward to run chess and Wordle over the same session model: each game defines its own message framing and board state while sharing the pairing, transport, and chat layer.</p>
+
+      <h2>Local Stockfish integration</h2>
+      <p>Not every session has a second human available. For chess, tui-tui integrates with a local Stockfish process so players can practice against a bot or run post-game analysis directly inside the terminal. Talking to Stockfish over standard I/O keeps it cleanly decoupled from the P2P code and lets the async event loop stream evaluations into the UI as they arrive.</p>
+
+      <h2>Shipping via Homebrew</h2>
+      <p>A CLI game only gets tried if installation takes one line. Packaging tui-tui as a Homebrew tap removes the Rust toolchain requirement for players who just want to play a match:</p>
+      <pre><code>brew install mr-nitesh-poudel/tap/tuitui</code></pre>
+      <p class="outro">Source code, build instructions, and protocol details are available in the <a href="https://github.com/mr-nitesh-poudel/tui-tui">tui-tui repository on GitHub</a>.</p>
+    </main>
+
+    <footer>
+      <p>© 2026 Nitesh Poudel</p>
+      <a href="../games/">Games</a>
+    </footer>
+  </div>
+</body>
+</html>
