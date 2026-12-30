@@ -90,7 +90,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Single Minimal Top Bar -->
+  <!-- Minimal Top Bar -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="topbar-brand" href="#hero">Nitesh Poudel</a>
@@ -110,16 +110,16 @@
 
   <!-- Subtle Right-Edge Slide Pips (Desktop only) -->
   <div class="slide-rail" aria-hidden="true">
-    <button type="button" class="rail-pip is-active" data-slide="0" tabindex="-1" title="Intro"></button>
-    <button type="button" class="rail-pip" data-slide="1" tabindex="-1" title="Experience"></button>
-    <button type="button" class="rail-pip" data-slide="2" tabindex="-1" title="Project"></button>
-    <button type="button" class="rail-pip" data-slide="3" tabindex="-1" title="Writing &amp; Stack"></button>
-    <button type="button" class="rail-pip" data-slide="4" tabindex="-1" title="Contact"></button>
+    <button type="button" class="rail-pip is-active" data-slide="0" tabindex="-1" title="01 Intro"></button>
+    <button type="button" class="rail-pip" data-slide="1" tabindex="-1" title="02 Experience"></button>
+    <button type="button" class="rail-pip" data-slide="2" tabindex="-1" title="03 Project"></button>
+    <button type="button" class="rail-pip" data-slide="3" tabindex="-1" title="04 Writing &amp; Stack"></button>
+    <button type="button" class="rail-pip" data-slide="4" tabindex="-1" title="05 Contact"></button>
   </div>
 
   <!-- 5-Slide Full-Viewport Deck -->
   <main id="main" class="deck" tabindex="0">
-    <!-- Slide 1: Hero -->
+    <!-- Slide 01: Hero -->
     <section id="hero" class="slide slide--hero is-active" tabindex="-1" aria-label="Introduction">
       <div class="container hero-layout">
         <div class="hero-headline-wrap">
@@ -158,7 +158,7 @@
               <a href="https://github.com/mr-nitesh-poudel">github.com/mr-nitesh-poudel</a>
               <button type="button" class="scroll-cue" data-next-slide>
                 <span>Scroll</span>
-                <span aria-hidden="true">↓</span>
+                <span class="scroll-arrow" aria-hidden="true">↓</span>
               </button>
             </div>
           </div>
@@ -166,39 +166,39 @@
       </div>
     </section>
 
-    <!-- Slide 2: Experience & Education (High-Signal, Zero Fake Placeholders) -->
+    <!-- Slide 02: Experience & Education -->
     <section id="experience" class="slide slide--experience" tabindex="-1" aria-labelledby="experience-heading">
       <div class="container swiss-grid">
-        <div class="col-left slide-reveal">
-          <p class="section-index">01</p>
+        <div class="col-left slide-reveal slide-reveal--left">
+          <p class="section-index">02</p>
           <h2 id="experience-heading" class="section-title">Experience</h2>
 
-          <div class="edu-block">
-            <p class="edu-eyebrow">Education &amp; Credentials</p>
-            <div class="edu-item">
-              <p class="edu-title">B.E. Electronics Engineering</p>
-              <p class="edu-sub">Kantipur Engineering College, Kathmandu · <time datetime="2024">2024</time></p>
+          <div class="rail-meta">
+            <p class="rail-eyebrow">Education &amp; Credentials</p>
+            <div class="rail-item">
+              <p class="rail-item-title">B.E. Electronics Engineering</p>
+              <p class="rail-item-sub">Kantipur Engineering College · <time datetime="2024">2024</time></p>
             </div>
-            <div class="edu-item">
-              <p class="edu-title">AWS Certified Cloud Practitioner</p>
-              <p class="edu-sub">Amazon Web Services</p>
+            <div class="rail-item">
+              <p class="rail-item-title">AWS Certified Cloud Practitioner</p>
+              <p class="rail-item-sub">Amazon Web Services</p>
             </div>
           </div>
         </div>
 
-        <div class="col-right exp-list slide-reveal">
+        <div class="col-right exp-list slide-reveal slide-reveal--right">
           <article class="exp-entry">
             <div class="exp-head">
               <h3 class="exp-role">Software Developer, Too Lost</h3>
               <p class="exp-meta">
-                <span><time datetime="2024">2024</time> to present</span>
+                <span><time datetime="2024">2024</time> — present</span>
                 <span>Remote, New York</span>
               </p>
             </div>
             <ul class="exp-bullets">
-              <li>Develop and maintain full-stack features for a music distribution platform handling millions of requests with Laravel (PHP) and Vue.js.</li>
-              <li>Optimize backend services and SQL queries across MySQL and PostgreSQL, using Redis caching to keep latency low under high traffic.</li>
-              <li>Implement and maintain payment integrations for secure, reliable transaction processing, and deploy and monitor services on AWS.</li>
+              <li>Build and maintain full-stack features for a music distribution platform handling <strong>millions of requests</strong> with <strong>Laravel (PHP)</strong> and <strong>Vue.js</strong>.</li>
+              <li>Optimize backend services and SQL queries across <strong>MySQL</strong> and <strong>PostgreSQL</strong>, using <strong>Redis</strong> caching to keep latency low under high traffic.</li>
+              <li>Maintain secure <strong>payment integrations</strong> and deploy, monitor, and support production services on <strong>AWS</strong>.</li>
             </ul>
           </article>
 
@@ -206,50 +206,47 @@
             <div class="exp-head">
               <h3 class="exp-role">App Developer, Code Mount Labs</h3>
               <p class="exp-meta">
-                <span><time datetime="2022">2022</time> to <time datetime="2024">2024</time></span>
+                <span><time datetime="2022">2022</time> — <time datetime="2024">2024</time></span>
                 <span>Kathmandu, Nepal</span>
               </p>
             </div>
             <ul class="exp-bullets">
-              <li>Built and maintained native iOS (Swift, SwiftUI) and Android apps for a social media platform — user profiles, feeds, and content sharing.</li>
-              <li>Integrated mobile clients with backend REST APIs for real-time social features and shipped releases to the Apple App Store and Google Play Store.</li>
+              <li>Built and maintained native <strong>iOS (Swift, SwiftUI)</strong> and <strong>Android</strong> apps for a social media platform — profiles, feeds, and content sharing.</li>
+              <li>Integrated mobile clients with real-time <strong>REST APIs</strong> and shipped releases to the Apple App Store and Google Play Store.</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Slide 3: Featured Project — tui-tui -->
+    <!-- Slide 03: Featured Project — tui-tui -->
     <section id="projects" class="slide slide--projects" tabindex="-1" aria-labelledby="projects-heading">
       <div class="container swiss-grid">
-        <div class="col-left project-meta slide-reveal">
-          <p class="section-index">02</p>
+        <div class="col-left slide-reveal slide-reveal--left">
+          <p class="section-index">03</p>
           <h2 id="projects-heading" class="section-title">Featured Project</h2>
 
-          <div class="project-detail">
+          <div class="rail-meta">
             <h3 class="project-name">
               <a href="https://github.com/mr-nitesh-poudel/tui-tui">tui-tui</a>
             </h3>
             <p class="project-stack">Rust · iroh · Tokio · Ratatui</p>
             <p class="project-year"><time datetime="2026">2026</time> · Open Source · Homebrew</p>
 
-            <div class="highlights-box">
-              <p class="highlights-label">HIGHLIGHTS</p>
-              <ul>
-                <li>Serverless Mainline DHT</li>
-                <li>Argon2id + SPAKE2 auth</li>
-                <li>Stockfish bot &amp; analysis</li>
-                <li>In-game chat &amp; Wordle</li>
-              </ul>
-            </div>
+            <ul class="project-highlights">
+              <li>Serverless Mainline DHT</li>
+              <li>Argon2id + SPAKE2 auth</li>
+              <li>Stockfish bot &amp; analysis</li>
+              <li>In-game chat &amp; Wordle</li>
+            </ul>
 
-            <p class="project-more">
+            <p class="section-link">
               <a href="https://github.com/mr-nitesh-poudel">More on GitHub →</a>
             </p>
           </div>
         </div>
 
-        <div class="col-right slide-reveal">
+        <div class="col-right slide-reveal slide-reveal--right">
           <div class="terminal">
             <div class="terminal-bar">
               <div class="terminal-dots" aria-hidden="true">
@@ -276,7 +273,7 @@
               <div class="tui-split">
                 <div class="tui-pane tui-pane--board">
                   <div class="tui-pane-head">
-                    <span>┌─ P2P CHESS ─┐</span>
+                    <span>P2P CHESS</span>
                     <span id="chess-notation" class="chess-notation">1. e4 e5 2. Nf3</span>
                   </div>
                   <div class="chess-wrap">
@@ -301,7 +298,7 @@
 
                 <div class="tui-pane tui-pane--telemetry">
                   <div class="tui-pane-head">
-                    <span>┌─ PEER TELEMETRY ─┐</span>
+                    <span>PEER TELEMETRY</span>
                     <span>CONNECTED</span>
                   </div>
                   <dl class="telemetry-list">
@@ -327,8 +324,8 @@
                     </div>
                   </dl>
                   <div class="telemetry-foot">
-                    <span>PEER E2E: <strong class="e2e-dot">●</strong> <strong>ACTIVE</strong></span>
-                    <span>RTT: 14ms</span>
+                    <span>E2E <strong class="e2e-dot">●</strong> <strong>ACTIVE</strong></span>
+                    <span>RTT 14ms</span>
                   </div>
                 </div>
               </div>
@@ -343,19 +340,22 @@
       </div>
     </section>
 
-    <!-- Slide 4: Writing & Core Stack (Balanced, No Empty Void) -->
+    <!-- Slide 04: Writing & Core Stack -->
     <section id="writing" class="slide slide--writing" tabindex="-1" aria-labelledby="writing-heading">
       <div class="container swiss-grid">
-        <div class="col-left slide-reveal">
-          <p class="section-index">03</p>
+        <div class="col-left slide-reveal slide-reveal--left">
+          <p class="section-index">04</p>
           <h2 id="writing-heading" class="section-title">Writing &amp; Stack</h2>
-          <p class="section-blurb">Technical notes on peer-to-peer Rust networking and high-traffic Laravel backends, plus the core stack I ship in daily.</p>
-          <p class="section-link">
-            <a href="notes/">All notes →</a>
-          </p>
+
+          <div class="rail-meta">
+            <p class="section-blurb">Notes on peer-to-peer Rust networking and high-traffic Laravel backends, plus the core technologies I ship in daily.</p>
+            <p class="section-link">
+              <a href="notes/">All notes →</a>
+            </p>
+          </div>
         </div>
 
-        <div class="col-right writing-col slide-reveal">
+        <div class="col-right slide-reveal slide-reveal--right">
           <div class="writing-head">
             <span>SELECTED WRITING</span>
             <span>niteshpoudel.com/notes</span>
@@ -413,11 +413,11 @@
       </div>
     </section>
 
-    <!-- Slide 5: Contact & Closing Lockup -->
+    <!-- Slide 05: Contact & Closing Lockup -->
     <section id="contact" class="slide slide--outro" tabindex="-1" aria-labelledby="contact-heading">
       <div class="container outro-layout">
-        <div class="lockup slide-reveal">
-          <p class="lockup-eyebrow">04 · GET IN TOUCH</p>
+        <div class="lockup slide-reveal slide-reveal--scale">
+          <p class="lockup-eyebrow">05 · CONTACT</p>
           <h2 id="contact-heading" class="lockup-name">Nitesh Poudel</h2>
           <div class="lockup-rule" aria-hidden="true"></div>
           <p class="lockup-url">

@@ -53,12 +53,12 @@
 :root {
   color-scheme: dark;
   --bg: #121212;
-  --surface: #1a1a1a;
-  --surface-hover: #222222;
-  --hairline: #2a2a2a;
-  --border-strong: #3d3d3d;
-  --muted: #8f8f8f;
-  --text: #d4d4d4;
+  --surface: #181818;
+  --surface-hover: #212121;
+  --hairline: #272727;
+  --border-strong: #3a3a3a;
+  --muted: #8a8a8a;
+  --text: #cfcfcf;
   --fg: #ededed;
   --board-light: #242424;
   --board-dark: #161616;
@@ -69,8 +69,8 @@
 
   --topbar-h: 3.5rem;
   --pad-x: clamp(1.25rem, 4.5vw, 4.5rem);
-  --max-w: 84rem;
-  --col-left: 16rem;
+  --max-w: 82rem;
+  --col-left: 15.5rem;
   --col-gap: 4.5rem;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -109,7 +109,7 @@ h1, h2, h3, p, ul, ol, dl, dd, figure {
 
 a {
   color: var(--fg);
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.24em;
 }
 
 a:hover {
@@ -152,7 +152,7 @@ a:hover {
 }
 
 /* =========================================================
-   SINGLE MINIMAL TOP BAR (No bottom HUD bar)
+   SINGLE MINIMAL TOP BAR
    ========================================================= */
 .topbar {
   position: fixed;
@@ -161,9 +161,9 @@ a:hover {
   right: 0;
   height: var(--topbar-h);
   z-index: 40;
-  background-color: rgba(18, 18, 18, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(18, 18, 18, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -176,14 +176,14 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
 }
 
 .topbar-brand {
-  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
   font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--fg);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -196,7 +196,10 @@ a:hover {
   scroll-target-group: auto;
   display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 1.8vw, 1.75rem);
+  gap: clamp(0.8rem, 2vw, 1.85rem);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
 }
 
 .topbar-nav a {
@@ -209,7 +212,7 @@ a:hover {
   align-items: center;
   gap: 0.35rem;
   border-bottom: 1.5px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .topbar-nav a:hover {
@@ -218,32 +221,33 @@ a:hover {
 
 .topbar-nav a:is(:target-current, .target-current) {
   color: var(--fg);
-  font-weight: 600;
+  font-weight: 500;
   border-bottom-color: var(--fg);
 }
 
 .nav-idx {
   color: var(--muted);
-  opacity: 0.65;
+  opacity: 0.55;
   font-size: 0.6875rem;
 }
 
 .topbar-nav a:is(:target-current, .target-current) .nav-idx {
   color: var(--fg);
-  opacity: 1;
+  opacity: 0.9;
 }
 
 .topbar-btn {
   appearance: none;
   background: none;
   color: var(--muted);
-  border: 1px solid var(--hairline);
+  border: 1px solid transparent;
   border-radius: 4px;
-  padding: 0.25rem 0.6rem;
+  padding: 0.25rem 0.55rem;
   min-height: 1.75rem;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
@@ -251,7 +255,7 @@ a:hover {
 
 .topbar-btn:hover {
   color: var(--fg);
-  border-color: var(--border-strong);
+  border-color: var(--hairline);
   background-color: var(--surface);
 }
 
@@ -281,7 +285,7 @@ a:hover {
 @media (min-width: 68rem) and (min-height: 44rem) {
   .slide-rail {
     position: fixed;
-    right: 1.25rem;
+    right: 1.35rem;
     top: 50%;
     transform: translateY(-50%);
     z-index: 30;
@@ -294,12 +298,12 @@ a:hover {
     appearance: none;
     border: none;
     padding: 0;
-    width: 3px;
-    height: 14px;
+    width: 2.5px;
+    height: 12px;
     border-radius: 2px;
     background-color: var(--hairline);
     cursor: pointer;
-    transition: height 0.2s var(--ease-out), background-color 0.2s ease;
+    transition: height 0.22s var(--ease-out), background-color 0.22s ease;
   }
 
   .rail-pip:hover {
@@ -307,7 +311,7 @@ a:hover {
   }
 
   .rail-pip.is-active {
-    height: 26px;
+    height: 24px;
     background-color: var(--fg);
   }
 }
@@ -410,32 +414,64 @@ a:hover {
   min-width: 0;
 }
 
-/* Shared Section Typography */
+/* Unified Left-Column Hierarchy */
 .section-index {
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.14em;
   color: var(--muted);
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.65rem;
 }
 
 .section-title {
-  font-size: clamp(1.85rem, 2.8vw, 2.55rem);
+  font-size: clamp(1.85rem, 2.7vw, 2.5rem);
   font-weight: 700;
   color: var(--fg);
   letter-spacing: -0.028em;
   line-height: 1.12;
 }
 
-.section-blurb {
-  margin-top: 1.5rem;
-  font-size: 0.9375rem;
+.rail-meta {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.rail-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--muted);
-  line-height: 1.6;
+  margin-bottom: 0.9rem;
+}
+
+.rail-item + .rail-item {
+  margin-top: 1rem;
+}
+
+.rail-item-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.35;
+}
+
+.rail-item-sub {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-top: 0.18rem;
+  line-height: 1.45;
+}
+
+.section-blurb {
+  font-size: 0.9125rem;
+  color: var(--muted);
+  line-height: 1.62;
 }
 
 .section-link {
-  margin-top: 1.25rem;
+  margin-top: 1.35rem;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
 }
@@ -447,7 +483,7 @@ a:hover {
 }
 
 /* =========================================================
-   SLIDE 1: HERO
+   SLIDE 01: HERO
    ========================================================= */
 .hero-layout {
   display: flex;
@@ -459,11 +495,11 @@ a:hover {
 }
 
 .hero-title {
-  font-size: clamp(3rem, 8.2vw, 7.25rem);
+  font-size: clamp(3rem, 8.2vw, 7.1rem);
   font-weight: 700;
   color: var(--fg);
-  letter-spacing: -0.038em;
-  line-height: 1.03;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
 }
 
 .hero-rule {
@@ -478,25 +514,25 @@ a:hover {
 }
 
 .hero-role {
-  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
   font-weight: 500;
   color: var(--fg);
-  letter-spacing: -0.012em;
+  letter-spacing: -0.015em;
   line-height: 1.45;
 }
 
 .hero-location {
-  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
   color: var(--muted);
   line-height: 1.5;
   margin-top: 0.25rem;
 }
 
 .hero-summary {
-  font-size: clamp(1.35rem, 2.45vw, 2.2rem);
+  font-size: clamp(1.35rem, 2.4vw, 2.15rem);
   font-weight: 400;
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.52;
   letter-spacing: -0.018em;
   max-width: 34ch;
 }
@@ -512,9 +548,9 @@ a:hover {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -0.06em;
-  height: 2px;
-  background-color: var(--fg);
+  bottom: -0.05em;
+  height: 1.5px;
+  background-color: rgba(237, 237, 237, 0.72);
   transform-origin: left center;
   transform: scaleX(1);
 }
@@ -556,7 +592,7 @@ a:hover {
   min-height: 1.875rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--fg);
@@ -566,53 +602,24 @@ a:hover {
 }
 
 .scroll-cue:hover {
-  opacity: 0.78;
+  opacity: 0.75;
+}
+
+.scroll-arrow {
+  display: inline-block;
 }
 
 /* =========================================================
-   SLIDE 2: EXPERIENCE & EDUCATION
+   SLIDE 02: EXPERIENCE & EDUCATION
    ========================================================= */
-.edu-block {
-  margin-top: 3rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--hairline);
-}
-
-.edu-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 1rem;
-}
-
-.edu-item + .edu-item {
-  margin-top: 1.1rem;
-}
-
-.edu-title {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--fg);
-  line-height: 1.35;
-}
-
-.edu-sub {
-  font-size: 0.8125rem;
-  color: var(--muted);
-  margin-top: 0.2rem;
-  line-height: 1.45;
-}
-
 .exp-list {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 2.35rem;
 }
 
 .exp-entry + .exp-entry {
-  padding-top: 2.25rem;
+  padding-top: 2.15rem;
   border-top: 1px solid var(--hairline);
 }
 
@@ -623,10 +630,10 @@ a:hover {
 }
 
 .exp-role {
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
   font-weight: 700;
   color: var(--fg);
-  letter-spacing: -0.022em;
+  letter-spacing: -0.024em;
   line-height: 1.2;
 }
 
@@ -641,30 +648,43 @@ a:hover {
 }
 
 .exp-bullets {
+  list-style: none;
   margin-top: 1.15rem;
-  padding-left: 1.15rem;
+  padding: 0;
   color: var(--text);
   font-size: 0.9875rem;
-  line-height: 1.62;
-  max-width: 66ch;
+  line-height: 1.64;
+  max-width: 64ch;
+}
+
+.exp-bullets li {
+  position: relative;
+  padding-left: 1.35rem;
+}
+
+.exp-bullets li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--border-strong);
+  font-family: var(--font-mono);
 }
 
 .exp-bullets li + li {
-  margin-top: 0.55rem;
+  margin-top: 0.6rem;
+}
+
+.exp-bullets strong {
+  color: var(--fg);
+  font-weight: 500;
 }
 
 /* =========================================================
-   SLIDE 3: FEATURED PROJECT — tui-tui
+   SLIDE 03: FEATURED PROJECT — tui-tui
    ========================================================= */
-.project-detail {
-  margin-top: 2rem;
-  padding-top: 1.35rem;
-  border-top: 1px solid var(--hairline);
-}
-
 .project-name {
   font-family: var(--font-mono);
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -683,45 +703,26 @@ a:hover {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--text);
-  margin-top: 0.85rem;
-  line-height: 1.7;
+  margin-top: 0.75rem;
+  line-height: 1.65;
 }
 
 .project-year {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--muted);
-  margin-top: 0.3rem;
+  margin-top: 0.25rem;
 }
 
-.highlights-box {
-  margin-top: 1.5rem;
-  padding: 0.85rem 1rem;
-  background-color: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: 6px;
+.project-highlights {
+  list-style: none;
+  margin-top: 1.35rem;
+  padding: 1.15rem 0 0;
+  border-top: 1px solid var(--hairline);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  line-height: 1.7;
-}
-
-.highlights-label {
   color: var(--muted);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  margin-bottom: 0.35rem;
-}
-
-.highlights-box ul {
-  list-style: none;
-  padding: 0;
-  color: var(--text);
-}
-
-.project-more {
-  margin-top: 1.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  line-height: 1.85;
 }
 
 .terminal {
@@ -730,6 +731,7 @@ a:hover {
   border: 1px solid var(--border-strong);
   border-radius: 8px;
   overflow: hidden;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
 }
 
 .terminal-bar {
@@ -749,15 +751,15 @@ a:hover {
 }
 
 .terminal-dots span {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 99px;
   border: 1px solid var(--border-strong);
 }
 
 .terminal-title {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -766,18 +768,18 @@ a:hover {
 
 .terminal-actions {
   display: flex;
-  gap: 0.4rem;
+  gap: 0.35rem;
   flex-shrink: 0;
 }
 
 .term-btn {
   appearance: none;
-  background-color: var(--surface);
+  background-color: transparent;
   color: var(--muted);
   border: 1px solid var(--hairline);
   border-radius: 4px;
-  padding: 0.25rem 0.6rem;
-  min-height: 1.75rem;
+  padding: 0.22rem 0.55rem;
+  min-height: 1.65rem;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.04em;
@@ -801,7 +803,7 @@ a:hover {
   align-items: flex-start;
   flex-wrap: nowrap;
   gap: 0.6rem;
-  font-size: clamp(0.8125rem, 1.25vw, 0.95rem);
+  font-size: clamp(0.8125rem, 1.2vw, 0.9375rem);
   color: var(--fg);
 }
 
@@ -818,8 +820,8 @@ a:hover {
 
 .term-cursor {
   display: inline-block;
-  width: 0.55em;
-  height: 1.15em;
+  width: 0.52em;
+  height: 1.12em;
   margin-left: 0.15rem;
   background-color: var(--fg);
   vertical-align: middle;
@@ -862,8 +864,8 @@ a:hover {
 
 .tui-pane {
   background-color: var(--bg);
-  border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
   padding: 0.95rem 1.05rem;
   display: flex;
   flex-direction: column;
@@ -874,14 +876,15 @@ a:hover {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
   color: var(--muted);
   margin-bottom: 0.85rem;
 }
 
 .tui-pane-head > span:first-child {
   color: var(--fg);
+  font-weight: 500;
 }
 
 .chess-notation {
@@ -953,12 +956,12 @@ a:hover {
 }
 
 .telemetry-row {
-  padding: 0.7rem 0;
+  padding: 0.68rem 0;
   border-bottom: 1px solid var(--hairline);
 }
 
 .telemetry-row dt {
-  font-size: 0.6875rem;
+  font-size: 0.65rem;
   letter-spacing: 0.12em;
   color: var(--muted);
 }
@@ -990,7 +993,7 @@ a:hover {
 
 .terminal-caption {
   margin-top: 1.15rem;
-  font-size: 0.96875rem;
+  font-size: 0.95rem;
   color: var(--text);
 }
 
@@ -1006,16 +1009,16 @@ a:hover {
 }
 
 /* =========================================================
-   SLIDE 4: WRITING & CORE STACK
+   SLIDE 04: WRITING & CORE STACK
    ========================================================= */
 .writing-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 0.7rem;
+  padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--hairline);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   color: var(--muted);
 }
@@ -1053,13 +1056,13 @@ a:hover {
 
 .essay-title {
   display: inline;
-  font-size: clamp(1.15rem, 1.85vw, 1.45rem);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
   font-weight: 600;
   color: var(--fg);
   letter-spacing: -0.018em;
   line-height: 1.3;
   background-image: linear-gradient(var(--fg), var(--fg));
-  background-size: 0% 2px;
+  background-size: 0% 1.5px;
   background-repeat: no-repeat;
   background-position: 0 100%;
   transition: background-size 0.25s var(--ease-out);
@@ -1068,7 +1071,7 @@ a:hover {
 
 .essay-link:hover .essay-title,
 .essay-link:focus-visible .essay-title {
-  background-size: 100% 2px;
+  background-size: 100% 1.5px;
 }
 
 .essay-meta {
@@ -1089,7 +1092,7 @@ a:hover {
 
 .essay-arrow {
   font-family: var(--font-mono);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   color: var(--muted);
   padding-top: 0.15rem;
   flex-shrink: 0;
@@ -1109,7 +1112,7 @@ a:hover {
 .stack-matrix {
   list-style: none;
   padding: 0;
-  margin-top: 1rem;
+  margin-top: 0.95rem;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   border-top: 1px solid var(--hairline);
@@ -1117,17 +1120,18 @@ a:hover {
 }
 
 .stack-matrix li {
-  height: 3.6rem;
+  height: 3.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0.4rem;
   border-right: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
-  font-size: clamp(0.875rem, 1.25vw, 1.05rem);
+  font-family: var(--font-mono);
+  font-size: clamp(0.8125rem, 1.05vw, 0.9rem);
   font-weight: 500;
   color: var(--text);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   transition: color 0.18s ease, background-color 0.18s ease;
 }
 
@@ -1137,14 +1141,14 @@ a:hover {
 }
 
 .stack-footnote {
-  margin-top: 0.9rem;
+  margin-top: 0.85rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--muted);
 }
 
 /* =========================================================
-   SLIDE 5: CONTACT & CLOSING LOCKUP
+   SLIDE 05: CONTACT & CLOSING LOCKUP
    ========================================================= */
 .outro-layout {
   display: flex;
@@ -1162,23 +1166,23 @@ a:hover {
 
 .lockup-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.16em;
   color: var(--muted);
   margin-bottom: 1.25rem;
 }
 
 .lockup-name {
-  font-size: clamp(2.85rem, 6.5vw, 5.25rem);
+  font-size: clamp(2.85rem, 6.5vw, 5.15rem);
   font-weight: 700;
   color: var(--fg);
-  letter-spacing: -0.035em;
-  line-height: 1.06;
+  letter-spacing: -0.036em;
+  line-height: 1.05;
 }
 
 .lockup-rule {
   width: 100%;
-  max-width: 34rem;
+  max-width: 32rem;
   height: 1px;
   background-color: var(--hairline);
   margin: 1.75rem 0;
@@ -1187,13 +1191,13 @@ a:hover {
 
 .lockup-url {
   font-family: var(--font-mono);
-  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  font-size: clamp(1.25rem, 2.4vw, 1.9rem);
   font-weight: 500;
 }
 
 .lockup-url a {
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.28em;
 }
 
@@ -1205,7 +1209,7 @@ a:hover {
   align-items: center;
   gap: 0.65rem 1.25rem;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -1227,7 +1231,7 @@ a:hover {
 
 .site-footer {
   width: 100%;
-  max-width: 56rem;
+  max-width: 54rem;
   margin-top: 4.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--hairline);
@@ -1236,7 +1240,7 @@ a:hover {
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--muted);
 }
 
@@ -1269,8 +1273,13 @@ a:hover {
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes arrow-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
 }
 
 @keyframes cursor-blink {
@@ -1307,27 +1316,47 @@ a:hover {
     animation: fade-up 0.7s var(--ease-out) 0.3s both;
   }
   html.js-motion:not([data-motion="paused"]) .slide--hero.is-active .hero-actions {
-    animation: fade-up 0.6s var(--ease-out) 0.62s both;
+    animation: fade-up 0.6s var(--ease-out) 0.6s both;
   }
   html.js-motion:not([data-motion="paused"]) .slide--hero.is-active .u-sweep::after {
     transform: scaleX(0);
     animation: draw-x 0.5s var(--ease-out) both;
   }
-  html.js-motion:not([data-motion="paused"]) .slide--hero.is-active .u-sweep--1::after { animation-delay: 0.65s; }
-  html.js-motion:not([data-motion="paused"]) .slide--hero.is-active .u-sweep--2::after { animation-delay: 0.82s; }
-  html.js-motion:not([data-motion="paused"]) .slide--hero.is-active .u-sweep--3::after { animation-delay: 0.99s; }
-  html.js-motion:not([data-motion="paused"]) .slide--hero.is-active .u-sweep--4::after { animation-delay: 1.16s; }
+  html.js-motion:not([data-motion="paused"]) .slide--hero.is-active .u-sweep--1::after { animation-delay: 0.64s; }
+  html.js-motion:not([data-motion="paused"]) .slide--hero.is-active .u-sweep--2::after { animation-delay: 0.80s; }
+  html.js-motion:not([data-motion="paused"]) .slide--hero.is-active .u-sweep--3::after { animation-delay: 0.96s; }
+  html.js-motion:not([data-motion="paused"]) .slide--hero.is-active .u-sweep--4::after { animation-delay: 1.12s; }
 
+  html:not([data-motion="paused"]) .scroll-arrow {
+    animation: arrow-nudge 2.2s ease-in-out infinite;
+  }
+
+  /* Staggered left/right slide reveals */
   html.js-motion:not([data-motion="paused"]) .slide:not(.is-active) .slide-reveal {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
+  }
+  html.js-motion:not([data-motion="paused"]) .slide:not(.is-active) .slide-reveal--scale {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
   }
   html.js-motion:not([data-motion="paused"]) .slide .slide-reveal {
-    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+    transition: opacity 0.48s var(--ease-out), transform 0.48s var(--ease-out);
   }
-  html.js-motion:not([data-motion="paused"]) .slide.is-active .slide-reveal {
+  html.js-motion:not([data-motion="paused"]) .slide.is-active .slide-reveal--left {
     opacity: 1;
     transform: translateY(0);
+    transition-delay: 0.02s;
+  }
+  html.js-motion:not([data-motion="paused"]) .slide.is-active .slide-reveal--right {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+  }
+  html.js-motion:not([data-motion="paused"]) .slide.is-active .slide-reveal--scale {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-delay: 0.04s;
   }
 
   html:not([data-motion="paused"]) .term-cursor {
@@ -1338,20 +1367,20 @@ a:hover {
   }
 
   html.js-motion:not([data-motion="paused"]) .slide--writing.is-active .stack-matrix li {
-    animation: stack-wave 1s var(--ease-out) both;
+    animation: stack-wave 0.95s var(--ease-out) both;
   }
-  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(1) { animation-delay: 0.04s; }
-  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(2) { animation-delay: 0.09s; }
-  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(3) { animation-delay: 0.14s; }
-  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(4) { animation-delay: 0.19s; }
-  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(5) { animation-delay: 0.24s; }
-  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(6) { animation-delay: 0.29s; }
-  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(7) { animation-delay: 0.09s; }
-  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(8) { animation-delay: 0.14s; }
-  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(9) { animation-delay: 0.19s; }
-  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(10) { animation-delay: 0.24s; }
-  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(11) { animation-delay: 0.29s; }
-  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(12) { animation-delay: 0.34s; }
+  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(1) { animation-delay: 0.06s; }
+  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(2) { animation-delay: 0.11s; }
+  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(3) { animation-delay: 0.16s; }
+  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(4) { animation-delay: 0.21s; }
+  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(5) { animation-delay: 0.26s; }
+  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(6) { animation-delay: 0.31s; }
+  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(7) { animation-delay: 0.11s; }
+  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(8) { animation-delay: 0.16s; }
+  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(9) { animation-delay: 0.21s; }
+  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(10) { animation-delay: 0.26s; }
+  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(11) { animation-delay: 0.31s; }
+  html.js-motion:not([data-motion="paused"]) .stack-matrix li:nth-child(12) { animation-delay: 0.36s; }
 
   html.js-motion:not([data-motion="paused"]) .slide--outro.is-active .lockup-rule {
     animation: draw-x 0.7s var(--ease-out) 0.12s both;
@@ -1406,7 +1435,7 @@ html[data-motion="paused"] .u-sweep::after {
     display: none;
   }
 
-  .edu-block {
+  .rail-meta {
     margin-top: 1.5rem;
     padding-top: 1.25rem;
   }
@@ -1457,7 +1486,7 @@ html[data-motion="paused"] .u-sweep::after {
 
 @media (max-width: 34rem) {
   .topbar-brand {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   .terminal-title {
