@@ -1,4 +1,4 @@
-// Zero-dependency, Trusted-Types-safe full-viewport slide deck controller for niteshpoudel.com.
+// Zero-dependency, Trusted-Types-safe 5-slide deck controller for niteshpoudel.com.
 // Strictly avoids innerHTML / outerHTML / insertAdjacentHTML.
 
 const REDUCED_QUERY = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,12 +27,10 @@ const WHITE_PIECES = new Set(['♔', '♕', '♖', '♗', '♘', '♙']);
 const htmlEl = document.documentElement;
 const deckEl = document.getElementById('main');
 const slides = Array.from(document.querySelectorAll('main > section.slide[id]'));
-const navLinks = Array.from(document.querySelectorAll('.chrome-nav a'));
-const counterEl = document.getElementById('section-counter');
-const prevBtn = document.getElementById('prev-slide');
-const nextBtn = document.getElementById('next-slide');
+const navLinks = Array.from(document.querySelectorAll('.topbar-nav a'));
+const railPips = Array.from(document.querySelectorAll('.rail-pip[data-slide]'));
 const motionToggleBtn = document.getElementById('motion-toggle');
-const progressBarEl = document.querySelector('.scroll-progress');
+const progressFillEl = document.querySelector('.progress-fill');
 const scrollCueBtn = document.querySelector('[data-next-slide]');
 
 const tuiCmdEl = document.getElementById('tui-cmd');
@@ -59,7 +57,11 @@ function isDeckMode() {
 
 function updateMotionButton() {
   if (!motionToggleBtn) return;
-  motionToggleBtn.textContent = motionPaused ? 'Play motion' : 'Pause motion';
+  motionToggleBtn.textContent = motionPaused ? 'Play' : 'Pause';
+  motionToggleBtn.setAttribute(
+    'aria-label',
+    motionPaused ? 'Play motion animations' : 'Pause motion animations',
+  );
 }
 
 function clearTuiTimers() {
@@ -130,27 +132,27 @@ function playTuiSequence() {
   if (tuiSplitEl) tuiSplitEl.classList.add('is-pending');
   if (chessNotationEl) chessNotationEl.textContent = 'READY · WHITE';
 
-  const charDelay = 26;
+  const charDelay = 24;
   for (let i = 1; i <= INSTALL_CMD.length; i++) {
     activeTuiTimers.push(
       window.setTimeout(() => {
         if (tuiCmdEl) tuiCmdEl.textContent = INSTALL_CMD.slice(0, i);
-      }, 120 + i * charDelay),
+      }, 100 + i * charDelay),
     );
   }
 
-  const afterType = 120 + INSTALL_CMD.length * charDelay;
+  const afterType = 100 + INSTALL_CMD.length * charDelay;
 
   activeTuiTimers.push(
     window.setTimeout(() => {
       if (tuiInstalledEl) tuiInstalledEl.classList.remove('is-hidden');
-    }, afterType + 140),
+    }, afterType + 130),
   );
 
   activeTuiTimers.push(
     window.setTimeout(() => {
       if (tuiSplitEl) tuiSplitEl.classList.remove('is-pending');
-    }, afterType + 340),
+    }, afterType + 320),
   );
 
   CHESS_MOVES.forEach((move, idx) => {
@@ -161,21 +163,21 @@ function playTuiSequence() {
         board[move.to[0]][move.to[1]] = piece;
         renderBoard(board, [move.from, move.to]);
         if (chessNotationEl) chessNotationEl.textContent = move.notation;
-      }, afterType + 860 + idx * 760),
+      }, afterType + 800 + idx * 720),
     );
   });
 }
 
 function updateProgressFromScroll() {
-  if (!progressBarEl) return;
+  if (!progressFillEl) return;
   if (isDeckMode() && deckEl) {
     const maxScroll = Math.max(1, deckEl.scrollHeight - deckEl.clientHeight);
     const ratio = Math.min(1, Math.max(0, deckEl.scrollTop / maxScroll));
-    progressBarEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    progressFillEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
   } else {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    progressBarEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    progressFillEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
 }
 
@@ -200,23 +202,18 @@ function setActiveSlide(index) {
     }
   });
 
-  if (counterEl) {
-    const cur = String(clamped + 1).padStart(2, '0');
-    const tot = String(slides.length).padStart(2, '0');
-    counterEl.textContent = `${cur} / ${tot}`;
-  }
-
-  if (prevBtn) prevBtn.disabled = clamped === 0;
-  if (nextBtn) nextBtn.disabled = clamped === slides.length - 1;
+  railPips.forEach((pip, idx) => {
+    pip.classList.toggle('is-active', idx === clamped);
+  });
 
   if (activeId === 'projects' && !tuiHasPlayed) {
     tuiHasPlayed = true;
     playTuiSequence();
   }
 
-  if (changed && progressBarEl && isDeckMode()) {
+  if (changed && progressFillEl && isDeckMode()) {
     const ratio = slides.length > 1 ? clamped / (slides.length - 1) : 1;
-    progressBarEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    progressFillEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
 }
 
@@ -273,14 +270,14 @@ REDUCED_QUERY.addEventListener('change', (e) => {
   }
 });
 
-// Wheel gesture stepping on desktop: one scroll flick = one full slide transition
+// Snappy wheel gesture stepping on desktop (360ms lock)
 if (deckEl) {
   deckEl.addEventListener(
     'wheel',
     (event) => {
       if (!isDeckMode()) return;
       if (event.ctrlKey || event.metaKey) return;
-      if (Math.abs(event.deltaY) < 16) return;
+      if (Math.abs(event.deltaY) < 14) return;
 
       event.preventDefault();
       const now = performance.now();
@@ -289,14 +286,13 @@ if (deckEl) {
       const dir = event.deltaY > 0 ? 1 : -1;
       const nextIndex = Math.max(0, Math.min(slides.length - 1, activeSlideIndex + dir));
       if (nextIndex !== activeSlideIndex) {
-        wheelLockedUntil = now + 620;
+        wheelLockedUntil = now + 360;
         goToSlide(nextIndex);
       }
     },
     { passive: false },
   );
 
-  // Sync progress bar during native scroll/drag
   let rafPending = false;
   deckEl.addEventListener(
     'scroll',
@@ -312,7 +308,6 @@ if (deckEl) {
     { passive: true },
   );
 
-  // Native scrollsnapchange when supported
   if ('onscrollsnapchange' in HTMLElement.prototype) {
     deckEl.addEventListener('scrollsnapchange', (event) => {
       const snapped = event.snapTargetBlock;
@@ -325,7 +320,6 @@ if (deckEl) {
   }
 }
 
-// Window scroll progress for mobile / short viewports
 window.addEventListener(
   'scroll',
   () => {
@@ -336,7 +330,6 @@ window.addEventListener(
   { passive: true },
 );
 
-// IntersectionObserver fallback & active slide sync across both desktop and mobile
 const slideObserver = new IntersectionObserver(
   (entries) => {
     let best = null;
@@ -359,7 +352,6 @@ const slideObserver = new IntersectionObserver(
 
 slides.forEach((slide) => slideObserver.observe(slide));
 
-// Keyboard slide navigation on desktop
 window.addEventListener('keydown', (event) => {
   if (!isDeckMode()) return;
   if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -385,7 +377,6 @@ window.addEventListener('keydown', (event) => {
   }
 });
 
-// Anchor link interception for crisp slide jumps
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', (event) => {
     const id = anchor.getAttribute('href').slice(1);
@@ -400,18 +391,17 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   });
 });
 
-// Prev / Next chrome buttons & Hero scroll cue
-if (prevBtn) {
-  prevBtn.addEventListener('click', () => goToSlide(activeSlideIndex - 1));
-}
-if (nextBtn) {
-  nextBtn.addEventListener('click', () => goToSlide(activeSlideIndex + 1));
-}
+railPips.forEach((pip) => {
+  pip.addEventListener('click', () => {
+    const idx = Number(pip.dataset.slide);
+    if (!Number.isNaN(idx)) goToSlide(idx);
+  });
+});
+
 if (scrollCueBtn) {
   scrollCueBtn.addEventListener('click', () => goToSlide(1));
 }
 
-// Replay & Copy buttons
 if (replayBtn) {
   replayBtn.addEventListener('click', () => {
     if (!isMotionAllowed()) {
