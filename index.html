@@ -95,11 +95,12 @@
     <div class="chrome-inner">
       <a class="chrome-brand" href="#hero">NITESH POUDEL</a>
       <nav class="chrome-nav" aria-label="Sections">
-        <a href="#hero" aria-current="true"><span class="nav-idx">01</span><span class="nav-label"> Intro</span></a>
-        <a href="#experience"><span class="nav-idx">02</span><span class="nav-label"> Experience</span></a>
-        <a href="#projects"><span class="nav-idx">03</span><span class="nav-label"> Project</span></a>
-        <a href="#writing"><span class="nav-idx">04</span><span class="nav-label"> Writing</span></a>
-        <a href="#contact"><span class="nav-idx">05</span><span class="nav-label"> Contact</span></a>
+        <a href="#hero" aria-current="location"><span class="nav-idx">01</span><span class="nav-label"> Intro</span></a>
+        <a href="#toolost"><span class="nav-idx">02</span><span class="nav-label"> Too Lost</span></a>
+        <a href="#codemount"><span class="nav-idx">03</span><span class="nav-label"> Mobile</span></a>
+        <a href="#projects"><span class="nav-idx">04</span><span class="nav-label"> Project</span></a>
+        <a href="#writing"><span class="nav-idx">05</span><span class="nav-label"> Writing</span></a>
+        <a href="#contact"><span class="nav-idx">06</span><span class="nav-label"> Contact</span></a>
       </nav>
       <span class="chrome-coords" aria-hidden="true">27.7172° N, 85.3240° E</span>
     </div>
@@ -107,9 +108,10 @@
     <span class="crosshair crosshair--tr" aria-hidden="true"></span>
   </header>
 
-  <main id="main" tabindex="-1">
-    <!-- Page 1: Hero (matches Scene 1) -->
-    <section id="hero" class="band band--hero is-visible" tabindex="-1" aria-label="Introduction">
+  <!-- Full-Viewport Slide Deck -->
+  <main id="main" class="deck" tabindex="0">
+    <!-- Slide 1: Hero (Scene 1) -->
+    <section id="hero" class="slide slide--hero is-active" tabindex="-1" aria-label="Introduction">
       <div class="container hero-layout">
         <div class="hero-headline-wrap">
           <div class="mask-line">
@@ -156,251 +158,250 @@
               <span><strong>P2P &amp; CLI</strong> OPEN SOURCE</span>
             </div>
 
-            <a class="scroll-cue" href="#experience">
+            <button type="button" class="scroll-cue" data-next-slide>
               <span>Scroll to explore</span>
               <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
-            </a>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Page 2: Experience & Education (matches Scene 2) -->
-    <section id="experience" class="band band--experience" tabindex="-1" aria-labelledby="experience-heading">
+    <!-- Slide 2: Experience — Too Lost (Scene 2A) -->
+    <section id="toolost" class="slide slide--toolost" tabindex="-1" aria-labelledby="toolost-heading">
       <div class="container swiss-grid">
-        <div class="col-left">
-          <div class="sticky-rail">
-            <p class="section-index">01</p>
-            <h2 id="experience-heading" class="section-title">Experience</h2>
-            <ul class="role-rail" aria-label="Experience timeline">
-              <li class="role-rail-item is-active" data-track="exp-toolost">
-                <a href="#exp-toolost">
-                  <span class="role-rail-name">Too Lost</span>
-                  <span class="role-rail-date">2024 — present</span>
-                </a>
-              </li>
-              <li class="role-rail-item" data-track="exp-codemount">
-                <a href="#exp-codemount">
-                  <span class="role-rail-name">Code Mount Labs</span>
-                  <span class="role-rail-date">2022 — 2024</span>
-                </a>
-              </li>
-              <li class="role-rail-item" data-track="exp-education">
-                <a href="#exp-education">
-                  <span class="role-rail-name">Education</span>
-                  <span class="role-rail-date">2024 · AWS CCP</span>
-                </a>
-              </li>
-            </ul>
-          </div>
+        <div class="col-left slide-reveal">
+          <p class="section-index">01</p>
+          <h2 id="toolost-heading" class="section-title">Experience</h2>
+          <ul class="role-rail" aria-label="Experience roles">
+            <li class="role-rail-item is-active">
+              <a href="#toolost" aria-current="true">
+                <span class="role-rail-name">Too Lost</span>
+                <span class="role-rail-date">2024 — present</span>
+              </a>
+            </li>
+            <li class="role-rail-item">
+              <a href="#codemount">
+                <span class="role-rail-name">Code Mount Labs</span>
+                <span class="role-rail-date">2022 — 2024</span>
+              </a>
+            </li>
+          </ul>
         </div>
 
-        <div class="col-right exp-stack">
-          <!-- Too Lost -->
-          <article id="exp-toolost" class="exp-block reveal-group">
+        <div class="col-right slide-reveal">
+          <div class="mask-line">
             <h3 class="exp-role">Software Developer, Too Lost</h3>
-            <p class="entry-meta">
-              <span><time datetime="2024">2024</time> to present · Music Distribution Platform</span>
-              <span>Remote, New York</span>
-            </p>
+          </div>
+          <p class="entry-meta">
+            <span><time datetime="2024">2024</time> to present · Music Distribution Platform</span>
+            <span>Remote, New York</span>
+          </p>
 
-            <figure class="arch-figure">
-              <svg class="arch-svg" viewBox="0 0 920 310" role="img" aria-label="Backend architecture diagram: Vue.js client connects to Laravel PHP API, branching to Redis Cache, MySQL and PostgreSQL, and Payments, all deployed on AWS Cloud.">
-                <!-- Static Connector Paths -->
-                <g fill="none" stroke="#3d3d3d" stroke-width="1.5">
-                  <path d="M 148 155 L 208 155" />
-                  <path d="M 386 140 L 424 140 L 424 52 L 462 52" />
-                  <path d="M 386 155 L 462 155" />
-                  <path d="M 386 170 L 424 170 L 424 258 L 462 258" />
-                  <path d="M 648 52 L 686 52 L 686 138 L 724 138" />
-                  <path d="M 648 155 L 724 155" />
-                  <path d="M 648 258 L 686 258 L 686 172 L 724 172" />
-                </g>
+          <figure class="arch-figure">
+            <svg class="arch-svg" viewBox="0 0 920 310" role="img" aria-label="Backend architecture diagram: Vue.js client connects to Laravel PHP API, branching to Redis Cache, MySQL and PostgreSQL, and Payments, all deployed on AWS Cloud.">
+              <!-- Static Connector Paths -->
+              <g fill="none" stroke="#3d3d3d" stroke-width="1.5">
+                <path d="M 148 155 L 208 155" />
+                <path d="M 386 140 L 424 140 L 424 52 L 462 52" />
+                <path d="M 386 155 L 462 155" />
+                <path d="M 386 170 L 424 170 L 424 258 L 462 258" />
+                <path d="M 648 52 L 686 52 L 686 138 L 724 138" />
+                <path d="M 648 155 L 724 155" />
+                <path d="M 648 258 L 686 258 L 686 172 L 724 172" />
+              </g>
 
-                <!-- Animated Data Packet Pulses -->
-                <g fill="none" stroke="#ededed" stroke-width="2" stroke-linecap="round">
-                  <path class="arch-pulse" d="M 148 155 L 208 155" />
-                  <path class="arch-pulse arch-pulse--d1" d="M 386 140 L 424 140 L 424 52 L 462 52" />
-                  <path class="arch-pulse arch-pulse--d2" d="M 386 155 L 462 155" />
-                  <path class="arch-pulse arch-pulse--d3" d="M 386 170 L 424 170 L 424 258 L 462 258" />
-                  <path class="arch-pulse arch-pulse--d2" d="M 648 52 L 686 52 L 686 138 L 724 138" />
-                  <path class="arch-pulse arch-pulse--d1" d="M 648 155 L 724 155" />
-                  <path class="arch-pulse arch-pulse--d3" d="M 648 258 L 686 258 L 686 172 L 724 172" />
-                </g>
+              <!-- Animated Data Packet Pulses -->
+              <g fill="none" stroke="#ededed" stroke-width="2" stroke-linecap="round">
+                <path class="arch-pulse" d="M 148 155 L 208 155" />
+                <path class="arch-pulse arch-pulse--d1" d="M 386 140 L 424 140 L 424 52 L 462 52" />
+                <path class="arch-pulse arch-pulse--d2" d="M 386 155 L 462 155" />
+                <path class="arch-pulse arch-pulse--d3" d="M 386 170 L 424 170 L 424 258 L 462 258" />
+                <path class="arch-pulse arch-pulse--d2" d="M 648 52 L 686 52 L 686 138 L 724 138" />
+                <path class="arch-pulse arch-pulse--d1" d="M 648 155 L 724 155" />
+                <path class="arch-pulse arch-pulse--d3" d="M 648 258 L 686 258 L 686 172 L 724 172" />
+              </g>
 
-                <!-- Nodes -->
-                <g class="arch-node arch-node--1">
-                  <rect x="8" y="118" width="140" height="74" rx="6" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="1" />
-                  <text x="78" y="151" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600">Vue.js</text>
-                  <text x="78" y="173" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="0.08em">CLIENT UI</text>
-                </g>
+              <!-- Nodes -->
+              <g class="arch-node arch-node--1">
+                <rect x="8" y="118" width="140" height="74" rx="6" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="1" />
+                <text x="78" y="151" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600">Vue.js</text>
+                <text x="78" y="173" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="0.08em">CLIENT UI</text>
+              </g>
 
-                <g class="arch-node arch-node--2">
-                  <rect x="208" y="118" width="178" height="74" rx="6" fill="#222222" stroke="#ededed" stroke-width="1.5" />
-                  <text x="297" y="151" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600">Laravel (PHP)</text>
-                  <text x="297" y="173" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="0.08em">API · WORKERS</text>
-                </g>
+              <g class="arch-node arch-node--2">
+                <rect x="208" y="118" width="178" height="74" rx="6" fill="#222222" stroke="#ededed" stroke-width="1.5" />
+                <text x="297" y="151" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600">Laravel (PHP)</text>
+                <text x="297" y="173" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="0.08em">API · WORKERS</text>
+              </g>
 
-                <g class="arch-node arch-node--3">
-                  <rect x="462" y="16" width="186" height="72" rx="6" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="1" />
-                  <text x="555" y="48" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600">Redis Cache</text>
-                  <text x="555" y="70" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="0.08em">LOW LATENCY</text>
-                </g>
+              <g class="arch-node arch-node--3">
+                <rect x="462" y="16" width="186" height="72" rx="6" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="1" />
+                <text x="555" y="48" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600">Redis Cache</text>
+                <text x="555" y="70" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="0.08em">LOW LATENCY</text>
+              </g>
 
-                <g class="arch-node arch-node--4">
-                  <rect x="462" y="119" width="186" height="72" rx="6" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="1" />
-                  <text x="555" y="151" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600">MySQL / Postgres</text>
-                  <text x="555" y="173" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="0.08em">QUERY TUNING</text>
-                </g>
+              <g class="arch-node arch-node--4">
+                <rect x="462" y="119" width="186" height="72" rx="6" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="1" />
+                <text x="555" y="151" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600">MySQL / Postgres</text>
+                <text x="555" y="173" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="0.08em">QUERY TUNING</text>
+              </g>
 
-                <g class="arch-node arch-node--5">
-                  <rect x="462" y="222" width="186" height="72" rx="6" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="1" />
-                  <text x="555" y="254" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600">Payments</text>
-                  <text x="555" y="276" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="0.08em">TXN PROCESSING</text>
-                </g>
+              <g class="arch-node arch-node--5">
+                <rect x="462" y="222" width="186" height="72" rx="6" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="1" />
+                <text x="555" y="254" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600">Payments</text>
+                <text x="555" y="276" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="0.08em">TXN PROCESSING</text>
+              </g>
 
-                <g class="arch-node arch-node--6">
-                  <rect x="724" y="106" width="188" height="98" rx="6" fill="#222222" stroke="#ededed" stroke-width="1.5" />
-                  <text x="818" y="150" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600">AWS Cloud</text>
-                  <text x="818" y="173" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="0.08em">DEPLOY · MONITOR</text>
-                </g>
-              </svg>
-              <figcaption class="arch-caption">
-                <span><strong>MILLIONS</strong> OF REQUESTS</span>
-                <span>SQL &amp; REDIS OPTIMIZATION</span>
-                <span>SECURE PAYMENTS</span>
-                <span><strong>AWS</strong></span>
-              </figcaption>
-            </figure>
+              <g class="arch-node arch-node--6">
+                <rect x="724" y="106" width="188" height="98" rx="6" fill="#222222" stroke="#ededed" stroke-width="1.5" />
+                <text x="818" y="150" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600">AWS Cloud</text>
+                <text x="818" y="173" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="0.08em">DEPLOY · MONITOR</text>
+              </g>
+            </svg>
+            <figcaption class="arch-caption">
+              <span><strong>MILLIONS</strong> OF REQUESTS</span>
+              <span>SQL &amp; REDIS OPTIMIZATION</span>
+              <span>SECURE PAYMENTS</span>
+              <span><strong>AWS</strong></span>
+            </figcaption>
+          </figure>
 
-            <ul class="exp-bullets">
-              <li>Develop and maintain full-stack features for a music distribution platform that handles millions of requests, using Laravel (PHP) and Vue.js.</li>
-              <li>Build and optimize backend services and SQL queries across MySQL and PostgreSQL databases, using Redis caching to keep the platform fast under high traffic.</li>
-              <li>Implement and maintain payment integrations, ensuring secure and reliable transaction processing.</li>
-              <li>Deploy, monitor, and support applications on AWS cloud infrastructure.</li>
-              <li>Collaborate with product and engineering teams in a remote-first environment to ship features, bug fixes, and improvements on a daily basis.</li>
-            </ul>
-          </article>
-
-          <!-- Code Mount Labs -->
-          <article id="exp-codemount" class="exp-block reveal-group">
-            <h3 class="exp-role">App Developer, Code Mount Labs</h3>
-            <p class="entry-meta">
-              <span><time datetime="2022">2022</time> to <time datetime="2024">2024</time> · Social Media Platform</span>
-              <span>Kathmandu, Nepal</span>
-            </p>
-
-            <div class="mobile-showcase">
-              <div class="phone-frame" aria-hidden="true">
-                <div class="phone-notch"></div>
-                <div class="phone-status">
-                  <span class="phone-status-title">FEED</span>
-                  <span>SWIFTUI</span>
-                </div>
-                <div class="phone-feed">
-                  <div class="phone-card phone-card--1">
-                    <div class="phone-card-head">
-                      <span class="phone-avatar"></span>
-                      <span class="phone-lines">
-                        <span class="phone-line phone-line--md"></span>
-                        <span class="phone-line phone-line--sm"></span>
-                      </span>
-                    </div>
-                    <div class="phone-media phone-media--lg"></div>
-                    <div class="phone-card-foot">
-                      <span class="phone-pill"></span>
-                      <span class="phone-pill phone-pill--short"></span>
-                    </div>
-                  </div>
-                  <div class="phone-card phone-card--2">
-                    <div class="phone-card-head">
-                      <span class="phone-avatar"></span>
-                      <span class="phone-lines">
-                        <span class="phone-line phone-line--md"></span>
-                        <span class="phone-line phone-line--sm"></span>
-                      </span>
-                    </div>
-                    <div class="phone-media"></div>
-                    <div class="phone-card-foot">
-                      <span class="phone-pill"></span>
-                      <span class="phone-pill phone-pill--short"></span>
-                    </div>
-                  </div>
-                  <div class="phone-card phone-card--3">
-                    <div class="phone-card-head">
-                      <span class="phone-avatar"></span>
-                      <span class="phone-lines">
-                        <span class="phone-line phone-line--md"></span>
-                        <span class="phone-line phone-line--sm"></span>
-                      </span>
-                    </div>
-                    <div class="phone-media"></div>
-                  </div>
-                </div>
-                <div class="phone-home"></div>
-              </div>
-
-              <ol class="spec-list">
-                <li class="spec-item">
-                  <div class="spec-head">
-                    <span class="spec-title">Swift &amp; SwiftUI</span>
-                    <span class="spec-num" aria-hidden="true">01</span>
-                  </div>
-                  <p class="spec-desc">Built iOS features using Swift and SwiftUI, including user profiles, feeds, and content sharing.</p>
-                </li>
-                <li class="spec-item">
-                  <div class="spec-head">
-                    <span class="spec-title">Native iOS &amp; Android</span>
-                    <span class="spec-num" aria-hidden="true">02</span>
-                  </div>
-                  <p class="spec-desc">Developed and maintained native iOS and Android mobile applications for a social media platform.</p>
-                </li>
-                <li class="spec-item">
-                  <div class="spec-head">
-                    <span class="spec-title">Real-time REST APIs</span>
-                    <span class="spec-num" aria-hidden="true">03</span>
-                  </div>
-                  <p class="spec-desc">Integrated mobile apps with backend REST APIs to deliver reliable, real-time social features.</p>
-                </li>
-                <li class="spec-item">
-                  <div class="spec-head">
-                    <span class="spec-title">Store Releases</span>
-                    <span class="spec-num" aria-hidden="true">04</span>
-                  </div>
-                  <p class="spec-desc">Shipped releases to the Apple App Store and Google Play Store, handling testing, debugging, and performance optimization.</p>
-                </li>
-              </ol>
-            </div>
-          </article>
-
-          <!-- Education & Credentials -->
-          <article id="exp-education" class="exp-block exp-edu reveal-group">
-            <h3 class="exp-role">Education &amp; Credentials</h3>
-            <ul class="edu-list">
-              <li class="edu-row">
-                <div>
-                  <p class="edu-title">Bachelor's Degree in Electronics Engineering</p>
-                  <p class="edu-org">Kantipur Engineering College, Kathmandu</p>
-                </div>
-                <time class="edu-year" datetime="2024">2024</time>
-              </li>
-              <li class="edu-row">
-                <div>
-                  <p class="edu-title">AWS Certified Cloud Practitioner</p>
-                  <p class="edu-org">Amazon Web Services</p>
-                </div>
-                <span class="edu-year">CERTIFIED</span>
-              </li>
-            </ul>
-          </article>
+          <p class="slide-summary">
+            Building and scaling full-stack Laravel &amp; Vue.js services, optimizing MySQL and PostgreSQL queries with Redis caching, maintaining payment integrations, and deploying on AWS.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Page 3: Featured Project — tui-tui (matches Scene 3) -->
-    <section id="projects" class="band band--projects" tabindex="-1" aria-labelledby="projects-heading">
+    <!-- Slide 3: Experience — Code Mount Labs & Education (Scene 2B) -->
+    <section id="codemount" class="slide slide--codemount" tabindex="-1" aria-labelledby="codemount-heading">
       <div class="container swiss-grid">
-        <div class="col-left project-meta reveal-group">
+        <div class="col-left slide-reveal">
+          <p class="section-index">01</p>
+          <h2 id="codemount-heading" class="section-title">Experience</h2>
+          <ul class="role-rail" aria-label="Experience roles">
+            <li class="role-rail-item">
+              <a href="#toolost">
+                <span class="role-rail-name">Too Lost</span>
+                <span class="role-rail-date">2024 — present</span>
+              </a>
+            </li>
+            <li class="role-rail-item is-active">
+              <a href="#codemount" aria-current="true">
+                <span class="role-rail-name">Code Mount Labs</span>
+                <span class="role-rail-date">2022 — 2024</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="edu-sidebar">
+            <p class="edu-sidebar-label">EDUCATION</p>
+            <p class="edu-sidebar-title">B.E. Electronics Engineering</p>
+            <p class="edu-sidebar-sub">Kantipur Engineering College · 2024</p>
+            <p class="edu-sidebar-title edu-sidebar-title--next">AWS Certified Cloud Practitioner</p>
+            <p class="edu-sidebar-sub">Amazon Web Services</p>
+          </div>
+        </div>
+
+        <div class="col-right slide-reveal">
+          <div class="mask-line">
+            <h3 class="exp-role">App Developer, Code Mount Labs</h3>
+          </div>
+          <p class="entry-meta">
+            <span><time datetime="2022">2022</time> to <time datetime="2024">2024</time> · Social Media Platform</span>
+            <span>Kathmandu, Nepal</span>
+          </p>
+
+          <div class="mobile-showcase">
+            <div class="phone-frame" aria-hidden="true">
+              <div class="phone-notch"></div>
+              <div class="phone-status">
+                <span class="phone-status-title">FEED</span>
+                <span>SWIFTUI</span>
+              </div>
+              <div class="phone-feed">
+                <div class="phone-card phone-card--1">
+                  <div class="phone-card-head">
+                    <span class="phone-avatar"></span>
+                    <span class="phone-lines">
+                      <span class="phone-line phone-line--md"></span>
+                      <span class="phone-line phone-line--sm"></span>
+                    </span>
+                  </div>
+                  <div class="phone-media phone-media--lg"></div>
+                  <div class="phone-card-foot">
+                    <span class="phone-pill"></span>
+                    <span class="phone-pill phone-pill--short"></span>
+                  </div>
+                </div>
+                <div class="phone-card phone-card--2">
+                  <div class="phone-card-head">
+                    <span class="phone-avatar"></span>
+                    <span class="phone-lines">
+                      <span class="phone-line phone-line--md"></span>
+                      <span class="phone-line phone-line--sm"></span>
+                    </span>
+                  </div>
+                  <div class="phone-media"></div>
+                  <div class="phone-card-foot">
+                    <span class="phone-pill"></span>
+                    <span class="phone-pill phone-pill--short"></span>
+                  </div>
+                </div>
+                <div class="phone-card phone-card--3">
+                  <div class="phone-card-head">
+                    <span class="phone-avatar"></span>
+                    <span class="phone-lines">
+                      <span class="phone-line phone-line--md"></span>
+                      <span class="phone-line phone-line--sm"></span>
+                    </span>
+                  </div>
+                  <div class="phone-media"></div>
+                </div>
+              </div>
+              <div class="phone-home"></div>
+            </div>
+
+            <ol class="spec-list">
+              <li class="spec-item">
+                <div class="spec-head">
+                  <span class="spec-title">Swift &amp; SwiftUI</span>
+                  <span class="spec-num" aria-hidden="true">01</span>
+                </div>
+                <p class="spec-desc">Built iOS features using Swift and SwiftUI, including user profiles, feeds, and content sharing.</p>
+              </li>
+              <li class="spec-item">
+                <div class="spec-head">
+                  <span class="spec-title">Native iOS &amp; Android</span>
+                  <span class="spec-num" aria-hidden="true">02</span>
+                </div>
+                <p class="spec-desc">Developed and maintained native iOS and Android mobile applications for a social media platform.</p>
+              </li>
+              <li class="spec-item">
+                <div class="spec-head">
+                  <span class="spec-title">Real-time REST APIs</span>
+                  <span class="spec-num" aria-hidden="true">03</span>
+                </div>
+                <p class="spec-desc">Integrated mobile apps with backend REST APIs to deliver reliable, real-time social features.</p>
+              </li>
+              <li class="spec-item">
+                <div class="spec-head">
+                  <span class="spec-title">Store Releases</span>
+                  <span class="spec-num" aria-hidden="true">04</span>
+                </div>
+                <p class="spec-desc">Shipped releases to the Apple App Store and Google Play Store, handling testing, debugging, and performance optimization.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Featured Project — tui-tui (Scene 3) -->
+    <section id="projects" class="slide slide--projects" tabindex="-1" aria-labelledby="projects-heading">
+      <div class="container swiss-grid">
+        <div class="col-left project-meta slide-reveal">
           <p class="section-index">02</p>
           <h2 id="projects-heading" class="section-title">Featured Project</h2>
 
@@ -427,7 +428,7 @@
           </div>
         </div>
 
-        <div class="col-right reveal-group">
+        <div class="col-right slide-reveal">
           <div class="terminal">
             <div class="terminal-bar">
               <div class="terminal-dots" aria-hidden="true">
@@ -452,7 +453,7 @@
               </div>
 
               <div class="tui-split">
-                <!-- Left Pane: 8x8 Chessboard (static final state rendered by default for no-JS & reduced-motion) -->
+                <!-- Left Pane: 8x8 Chessboard -->
                 <div class="tui-pane tui-pane--board">
                   <div class="tui-pane-head">
                     <span>┌─ P2P CHESS ─┐</span>
@@ -485,23 +486,23 @@
                     <span>CONNECTED</span>
                   </div>
                   <dl class="telemetry-list">
-                    <div class="telemetry-row telemetry-row--1">
+                    <div class="telemetry-row">
                       <dt>ROOM CODE</dt>
                       <dd class="is-bright">KTM-849</dd>
                     </div>
-                    <div class="telemetry-row telemetry-row--2">
+                    <div class="telemetry-row">
                       <dt>TRANSPORT</dt>
                       <dd>iroh QUIC + Mainline DHT</dd>
                     </div>
-                    <div class="telemetry-row telemetry-row--3">
+                    <div class="telemetry-row">
                       <dt>SECURITY</dt>
                       <dd class="is-bright">Argon2id + SPAKE2 [OK]</dd>
                     </div>
-                    <div class="telemetry-row telemetry-row--4">
+                    <div class="telemetry-row">
                       <dt>MODES</dt>
                       <dd>Chess · Wordle · Stockfish</dd>
                     </div>
-                    <div class="telemetry-row telemetry-row--5">
+                    <div class="telemetry-row">
                       <dt>SERVER</dt>
                       <dd class="is-bright">NONE (PEER-TO-PEER)</dd>
                     </div>
@@ -523,10 +524,10 @@
       </div>
     </section>
 
-    <!-- Page 4: Writing (matches Scene 4 essays, no games) -->
-    <section id="writing" class="band band--writing" tabindex="-1" aria-labelledby="writing-heading">
+    <!-- Slide 5: Writing (Scene 4 essays, no games) -->
+    <section id="writing" class="slide slide--writing" tabindex="-1" aria-labelledby="writing-heading">
       <div class="container swiss-grid">
-        <div class="col-left reveal-group">
+        <div class="col-left slide-reveal">
           <p class="section-index">03</p>
           <h2 id="writing-heading" class="section-title">Writing</h2>
           <p class="section-blurb">Engineering notes on peer-to-peer Rust systems and high-traffic Laravel backends.</p>
@@ -535,7 +536,7 @@
           </p>
         </div>
 
-        <div class="col-right reveal-group">
+        <div class="col-right slide-reveal">
           <div class="writing-head">
             <span>SELECTED WRITING</span>
             <span>niteshpoudel.com/notes</span>
@@ -569,10 +570,10 @@
       </div>
     </section>
 
-    <!-- Page 5: Stack & Contact Closing Lockup (matches Scene 5) -->
-    <section id="contact" class="band band--outro" tabindex="-1" aria-labelledby="stack-heading">
+    <!-- Slide 6: Stack & Contact Closing Lockup (Scene 5) -->
+    <section id="contact" class="slide slide--outro" tabindex="-1" aria-labelledby="stack-heading">
       <div class="container outro-layout">
-        <div class="stack-block reveal-group">
+        <div class="stack-block slide-reveal">
           <h2 id="stack-heading" class="stack-eyebrow">CORE STACK &amp; INFRASTRUCTURE</h2>
           <ul class="stack-matrix" aria-label="Core technologies">
             <li>PHP</li>
@@ -601,7 +602,7 @@
           </dl>
         </div>
 
-        <div class="lockup reveal-group">
+        <div class="lockup slide-reveal">
           <p class="lockup-name">Nitesh Poudel</p>
           <div class="lockup-rule" aria-hidden="true"></div>
           <p class="lockup-url">
@@ -647,7 +648,11 @@
     <div class="chrome-inner">
       <span class="chrome-domain">niteshpoudel.com</span>
       <div class="chrome-bottom-right">
-        <span id="section-counter" class="chrome-counter" aria-live="off">01 / 05</span>
+        <div class="slide-arrows" aria-label="Slide navigation">
+          <button type="button" id="prev-slide" class="chrome-arrow" aria-label="Previous slide">↑</button>
+          <span id="section-counter" class="chrome-counter" aria-live="off">01 / 06</span>
+          <button type="button" id="next-slide" class="chrome-arrow" aria-label="Next slide">↓</button>
+        </div>
         <button type="button" id="motion-toggle" class="chrome-btn">Pause motion</button>
       </div>
     </div>
