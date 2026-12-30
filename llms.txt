@@ -6,17 +6,15 @@ Nitesh Poudel is a Software Developer at Too Lost (remote, New York, 2024–pres
 
 ## Pages
 
-- [Portfolio & Resume](https://niteshpoudel.com/): Single-page overview of experience, education, projects, skills, and contact details.
+- [Portfolio & Resume](https://niteshpoudel.com/): Scroll-driven Swiss-grid portfolio covering experience, education, tui-tui, writing, skills, and contact details.
 - [Full Profile (llms-full.txt)](https://niteshpoudel.com/llms-full.txt): Comprehensive plain-Markdown profile covering positioning, experience, education, projects, technical notes, skills, and contact information.
-- [Games](https://niteshpoudel.com/games/): 12 minimalist, zero-dependency browser games (Tic-Tac-Toe, Five Letters, Minesweeper, 2048, Lights Out, Memory Match, Snake, Pong, Breakout, Typing Test, Reaction Time, and Game of Life).
 - [Sitemap](https://niteshpoudel.com/sitemap.xml): XML sitemap for niteshpoudel.com.
 
 ## Writing
 
-- [All Notes](https://niteshpoudel.com/notes/): Technical notes on Rust, high-traffic backend engineering, and browser game architecture.
+- [All Notes](https://niteshpoudel.com/notes/): Technical notes on peer-to-peer Rust networking and high-traffic backend engineering.
 - [Serverless P2P Matchmaking in Rust with iroh and SPAKE2](https://niteshpoudel.com/notes/serverless-p2p-matchmaking-rust.html): How tui-tui pairs players with a short code using iroh, the Mainline DHT, Argon2id, and SPAKE2 without a central server.
 - [Keeping Laravel, SQL, and Redis Fast Under High Traffic](https://niteshpoudel.com/notes/laravel-postgres-redis-high-traffic.html): Backend optimization practices across Laravel (PHP), MySQL, PostgreSQL, and Redis caching.
-- [Building 12 Zero-Dependency Browser Games Under Strict CSP](https://niteshpoudel.com/notes/zero-dependency-games-strict-csp.html): Architecture for modular vanilla HTML, CSS, and ES module browser games without external dependencies or inline scripts.
 
 ## Projects
 

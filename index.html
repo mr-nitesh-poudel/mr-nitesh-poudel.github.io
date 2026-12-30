@@ -18,79 +18,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Nitesh Poudel, Software Engineer">
   <meta name="twitter:card" content="summary_large_image">
-  <style>
-    /* Tokens */
-    :root {
-      color-scheme: dark;
-      --bg: #121212;
-      --fg: #ededed;          /* headings, links, focus: 16.0:1 */
-      --text: #d4d4d4;        /* body text: 12.6:1 */
-      --muted-text: #8f8f8f;  /* metadata: 5.8:1 */
-      --hairline: #2a2a2a;
-      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --space-sm: 1.5rem;
-      --space-md: 3rem;
-      --section-gap: clamp(4rem, 10vw, 8rem);
-      --gutter: 12rem;
-      --measure: 38rem;
-    }
-
-    /* Base */
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; font: 400 1rem/1.6 var(--font); color: var(--text); background: var(--bg); }
-    h1, h2, h3, dl { margin: 0; }
-    h1, h2, h3 { color: var(--fg); font-weight: 700; line-height: 1.2; }
-    h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -.02em; }
-    h2 { font-size: 1.75rem; }
-    h3 { font-size: 1.125rem; line-height: 1.4; }
-    a { color: var(--fg); text-underline-offset: .2em; }
-    a:hover { text-decoration-thickness: 2px; }
-    code { color: var(--fg); overflow-wrap: anywhere; }
-    :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-
-    .skip { position: absolute; left: var(--space-sm); top: -4rem; padding: .75rem 1rem; color: var(--bg); background: var(--fg); font-weight: 700; }
-    .skip:focus { top: var(--space-sm); }
-
-    /* Layout: each row hangs its heading in a narrow left column and its content in a readable right column. */
-    .page { max-width: calc(var(--gutter) + var(--measure) + var(--space-md) + 2 * var(--space-sm)); margin: 0 auto; padding: 0 var(--space-sm); }
-    .row { display: grid; grid-template-columns: var(--gutter) minmax(0, var(--measure)); column-gap: var(--space-md); }
-    .stack > *, .entry > * { margin: 0; }
-    .stack > * + * { margin-top: var(--space-md); }
-    .entry > * + * { margin-top: .75rem; }
-
-    header { padding: 6rem 0 var(--section-gap); }
-    header h1 { grid-column: 1 / -1; padding-bottom: var(--space-sm); }
-    header p { margin: 0; color: var(--muted-text); }
-    header .summary { color: var(--muted-text); max-width: var(--measure); }
-    main > section { padding-bottom: var(--section-gap); }
-    main > section:last-child { padding-bottom: var(--space-md); }
-    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding: var(--space-sm) 0 var(--space-md); border-top: 1px solid var(--hairline); color: var(--muted-text); font-size: .875rem; }
-    footer p { margin: 0; }
-    footer a { color: inherit; }
-
-    /* Components */
-    .entry > .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: .25rem; color: var(--muted-text); font-size: .875rem; }
-    .entry ul { padding-left: 1.1rem; }
-    .entry li + li { margin-top: .35rem; }
-
-    .skills dt { color: var(--muted-text); font-size: .875rem; }
-    .skills dd { margin: 0; }
-    .skills dd + dt { margin-top: 1rem; }
-
-    .contact { display: grid; grid-template-columns: max-content 1fr; gap: .5rem var(--space-sm); }
-    .contact dt { color: var(--muted-text); }
-    .contact dd { margin: 0; }
-
-    /* Small screens: one column. */
-    @media (max-width: 47.99rem) {
-      :root { --section-gap: var(--space-md); }
-      .row { grid-template-columns: minmax(0, 1fr); }
-      .row > h2 { margin-bottom: 1rem; }
-      header { padding-top: var(--space-md); }
-      header h1 { padding-bottom: 1rem; }
-      header .summary { margin-top: .75rem; }
-    }
-  </style>
+  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/main.js"></script>
   <!--email_off-->
   <script type="application/ld+json">
     {
@@ -158,24 +90,190 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="page">
-    <header class="row">
-      <h1>Nitesh Poudel</h1>
-      <div>
-        <p>Software Engineer</p>
-        <p>Kathmandu, Nepal</p>
-      </div>
-      <p class="summary">Full-stack software engineer focused on high-traffic Laravel and Vue.js backends, payment integrations, AWS infrastructure, native mobile apps, and Rust CLI tooling, working remotely with international teams.</p>
-    </header>
+  <!-- Persistent Swiss Top Chrome -->
+  <header class="chrome-top">
+    <div class="chrome-inner">
+      <a class="chrome-brand" href="#hero">NITESH POUDEL</a>
+      <nav class="chrome-nav" aria-label="Sections">
+        <a href="#hero" aria-current="true"><span class="nav-idx">01</span><span class="nav-label"> Intro</span></a>
+        <a href="#experience"><span class="nav-idx">02</span><span class="nav-label"> Experience</span></a>
+        <a href="#projects"><span class="nav-idx">03</span><span class="nav-label"> Project</span></a>
+        <a href="#writing"><span class="nav-idx">04</span><span class="nav-label"> Writing</span></a>
+        <a href="#contact"><span class="nav-idx">05</span><span class="nav-label"> Contact</span></a>
+      </nav>
+      <span class="chrome-coords" aria-hidden="true">27.7172° N, 85.3240° E</span>
+    </div>
+    <span class="crosshair crosshair--tl" aria-hidden="true"></span>
+    <span class="crosshair crosshair--tr" aria-hidden="true"></span>
+  </header>
 
-    <main id="main" tabindex="-1">
-      <section class="row" aria-labelledby="experience">
-        <h2 id="experience">Experience</h2>
-        <div class="stack">
-          <article class="entry">
-            <h3>Software Developer, Too Lost</h3>
-            <p class="meta"><span><time datetime="2024">2024</time> to present</span><span>Remote, New York</span></p>
-            <ul>
+  <main id="main" tabindex="-1">
+    <!-- Page 1: Hero (matches Scene 1) -->
+    <section id="hero" class="band band--hero is-visible" tabindex="-1" aria-label="Introduction">
+      <div class="container hero-layout">
+        <div class="hero-headline-wrap">
+          <div class="mask-line">
+            <h1 class="hero-title">Nitesh Poudel</h1>
+          </div>
+        </div>
+
+        <div class="hero-rule" aria-hidden="true"></div>
+
+        <div class="swiss-grid hero-grid">
+          <div class="col-left hero-meta">
+            <div class="mask-line">
+              <p class="hero-role">Software Engineer</p>
+            </div>
+            <div class="mask-line">
+              <p class="hero-location">Kathmandu, Nepal</p>
+            </div>
+
+            <dl class="hero-facts">
+              <dt>STATUS</dt>
+              <dd>REMOTE · INTERNATIONAL</dd>
+              <dt>PRIMARY FOCUS</dt>
+              <dd>BACKEND · MOBILE · SYSTEMS</dd>
+            </dl>
+          </div>
+
+          <div class="col-right hero-content">
+            <p class="hero-summary">
+              Full-stack software engineer focused on high-traffic
+              <span class="u-sweep u-sweep--1">Laravel &amp; Vue.js</span>
+              backends,
+              <span class="u-sweep u-sweep--2">AWS infrastructure</span>,
+              <span class="u-sweep u-sweep--3">native mobile apps</span>,
+              and
+              <span class="u-sweep u-sweep--4">Rust CLI tooling</span>,
+              working remotely with international teams.
+            </p>
+
+            <div class="hero-spec-strip" aria-label="Engineering summary">
+              <span><strong>4+ YRS</strong> PRODUCTION</span>
+              <span class="sep" aria-hidden="true">/</span>
+              <span><strong>MILLIONS</strong> OF REQUESTS</span>
+              <span class="sep" aria-hidden="true">/</span>
+              <span><strong>P2P &amp; CLI</strong> OPEN SOURCE</span>
+            </div>
+
+            <a class="scroll-cue" href="#experience">
+              <span>Scroll to explore</span>
+              <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2: Experience & Education (matches Scene 2) -->
+    <section id="experience" class="band band--experience" tabindex="-1" aria-labelledby="experience-heading">
+      <div class="container swiss-grid">
+        <div class="col-left">
+          <div class="sticky-rail">
+            <p class="section-index">01</p>
+            <h2 id="experience-heading" class="section-title">Experience</h2>
+            <ul class="role-rail" aria-label="Experience timeline">
+              <li class="role-rail-item is-active" data-track="exp-toolost">
+                <a href="#exp-toolost">
+                  <span class="role-rail-name">Too Lost</span>
+                  <span class="role-rail-date">2024 — present</span>
+                </a>
+              </li>
+              <li class="role-rail-item" data-track="exp-codemount">
+                <a href="#exp-codemount">
+                  <span class="role-rail-name">Code Mount Labs</span>
+                  <span class="role-rail-date">2022 — 2024</span>
+                </a>
+              </li>
+              <li class="role-rail-item" data-track="exp-education">
+                <a href="#exp-education">
+                  <span class="role-rail-name">Education</span>
+                  <span class="role-rail-date">2024 · AWS CCP</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-right exp-stack">
+          <!-- Too Lost -->
+          <article id="exp-toolost" class="exp-block reveal-group">
+            <h3 class="exp-role">Software Developer, Too Lost</h3>
+            <p class="entry-meta">
+              <span><time datetime="2024">2024</time> to present · Music Distribution Platform</span>
+              <span>Remote, New York</span>
+            </p>
+
+            <figure class="arch-figure">
+              <svg class="arch-svg" viewBox="0 0 920 310" role="img" aria-label="Backend architecture diagram: Vue.js client connects to Laravel PHP API, branching to Redis Cache, MySQL and PostgreSQL, and Payments, all deployed on AWS Cloud.">
+                <!-- Static Connector Paths -->
+                <g fill="none" stroke="#3d3d3d" stroke-width="1.5">
+                  <path d="M 148 155 L 208 155" />
+                  <path d="M 386 140 L 424 140 L 424 52 L 462 52" />
+                  <path d="M 386 155 L 462 155" />
+                  <path d="M 386 170 L 424 170 L 424 258 L 462 258" />
+                  <path d="M 648 52 L 686 52 L 686 138 L 724 138" />
+                  <path d="M 648 155 L 724 155" />
+                  <path d="M 648 258 L 686 258 L 686 172 L 724 172" />
+                </g>
+
+                <!-- Animated Data Packet Pulses -->
+                <g fill="none" stroke="#ededed" stroke-width="2" stroke-linecap="round">
+                  <path class="arch-pulse" d="M 148 155 L 208 155" />
+                  <path class="arch-pulse arch-pulse--d1" d="M 386 140 L 424 140 L 424 52 L 462 52" />
+                  <path class="arch-pulse arch-pulse--d2" d="M 386 155 L 462 155" />
+                  <path class="arch-pulse arch-pulse--d3" d="M 386 170 L 424 170 L 424 258 L 462 258" />
+                  <path class="arch-pulse arch-pulse--d2" d="M 648 52 L 686 52 L 686 138 L 724 138" />
+                  <path class="arch-pulse arch-pulse--d1" d="M 648 155 L 724 155" />
+                  <path class="arch-pulse arch-pulse--d3" d="M 648 258 L 686 258 L 686 172 L 724 172" />
+                </g>
+
+                <!-- Nodes -->
+                <g class="arch-node arch-node--1">
+                  <rect x="8" y="118" width="140" height="74" rx="6" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="1" />
+                  <text x="78" y="151" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600">Vue.js</text>
+                  <text x="78" y="173" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="0.08em">CLIENT UI</text>
+                </g>
+
+                <g class="arch-node arch-node--2">
+                  <rect x="208" y="118" width="178" height="74" rx="6" fill="#222222" stroke="#ededed" stroke-width="1.5" />
+                  <text x="297" y="151" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600">Laravel (PHP)</text>
+                  <text x="297" y="173" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="0.08em">API · WORKERS</text>
+                </g>
+
+                <g class="arch-node arch-node--3">
+                  <rect x="462" y="16" width="186" height="72" rx="6" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="1" />
+                  <text x="555" y="48" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600">Redis Cache</text>
+                  <text x="555" y="70" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="0.08em">LOW LATENCY</text>
+                </g>
+
+                <g class="arch-node arch-node--4">
+                  <rect x="462" y="119" width="186" height="72" rx="6" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="1" />
+                  <text x="555" y="151" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600">MySQL / Postgres</text>
+                  <text x="555" y="173" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="0.08em">QUERY TUNING</text>
+                </g>
+
+                <g class="arch-node arch-node--5">
+                  <rect x="462" y="222" width="186" height="72" rx="6" fill="#1a1a1a" stroke="#3d3d3d" stroke-width="1" />
+                  <text x="555" y="254" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600">Payments</text>
+                  <text x="555" y="276" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="0.08em">TXN PROCESSING</text>
+                </g>
+
+                <g class="arch-node arch-node--6">
+                  <rect x="724" y="106" width="188" height="98" rx="6" fill="#222222" stroke="#ededed" stroke-width="1.5" />
+                  <text x="818" y="150" text-anchor="middle" fill="#ededed" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600">AWS Cloud</text>
+                  <text x="818" y="173" text-anchor="middle" fill="#8f8f8f" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="0.08em">DEPLOY · MONITOR</text>
+                </g>
+              </svg>
+              <figcaption class="arch-caption">
+                <span><strong>MILLIONS</strong> OF REQUESTS</span>
+                <span>SQL &amp; REDIS OPTIMIZATION</span>
+                <span>SECURE PAYMENTS</span>
+                <span><strong>AWS</strong></span>
+              </figcaption>
+            </figure>
+
+            <ul class="exp-bullets">
               <li>Develop and maintain full-stack features for a music distribution platform that handles millions of requests, using Laravel (PHP) and Vue.js.</li>
               <li>Build and optimize backend services and SQL queries across MySQL and PostgreSQL databases, using Redis caching to keep the platform fast under high traffic.</li>
               <li>Implement and maintain payment integrations, ensuring secure and reliable transaction processing.</li>
@@ -183,97 +281,376 @@
               <li>Collaborate with product and engineering teams in a remote-first environment to ship features, bug fixes, and improvements on a daily basis.</li>
             </ul>
           </article>
-          <article class="entry">
-            <h3>App Developer, Code Mount Labs</h3>
-            <p class="meta"><span><time datetime="2022">2022</time> to <time datetime="2024">2024</time></span><span>Kathmandu, Nepal</span></p>
-            <ul>
-              <li>Developed and maintained native iOS and Android mobile applications for a social media platform.</li>
-              <li>Built iOS features using Swift and SwiftUI, including user profiles, feeds, and content sharing.</li>
-              <li>Integrated mobile apps with backend REST APIs to deliver reliable, real-time social features.</li>
-              <li>Shipped releases to the Apple App Store and Google Play Store, handling testing, debugging, and performance optimization.</li>
+
+          <!-- Code Mount Labs -->
+          <article id="exp-codemount" class="exp-block reveal-group">
+            <h3 class="exp-role">App Developer, Code Mount Labs</h3>
+            <p class="entry-meta">
+              <span><time datetime="2022">2022</time> to <time datetime="2024">2024</time> · Social Media Platform</span>
+              <span>Kathmandu, Nepal</span>
+            </p>
+
+            <div class="mobile-showcase">
+              <div class="phone-frame" aria-hidden="true">
+                <div class="phone-notch"></div>
+                <div class="phone-status">
+                  <span class="phone-status-title">FEED</span>
+                  <span>SWIFTUI</span>
+                </div>
+                <div class="phone-feed">
+                  <div class="phone-card phone-card--1">
+                    <div class="phone-card-head">
+                      <span class="phone-avatar"></span>
+                      <span class="phone-lines">
+                        <span class="phone-line phone-line--md"></span>
+                        <span class="phone-line phone-line--sm"></span>
+                      </span>
+                    </div>
+                    <div class="phone-media phone-media--lg"></div>
+                    <div class="phone-card-foot">
+                      <span class="phone-pill"></span>
+                      <span class="phone-pill phone-pill--short"></span>
+                    </div>
+                  </div>
+                  <div class="phone-card phone-card--2">
+                    <div class="phone-card-head">
+                      <span class="phone-avatar"></span>
+                      <span class="phone-lines">
+                        <span class="phone-line phone-line--md"></span>
+                        <span class="phone-line phone-line--sm"></span>
+                      </span>
+                    </div>
+                    <div class="phone-media"></div>
+                    <div class="phone-card-foot">
+                      <span class="phone-pill"></span>
+                      <span class="phone-pill phone-pill--short"></span>
+                    </div>
+                  </div>
+                  <div class="phone-card phone-card--3">
+                    <div class="phone-card-head">
+                      <span class="phone-avatar"></span>
+                      <span class="phone-lines">
+                        <span class="phone-line phone-line--md"></span>
+                        <span class="phone-line phone-line--sm"></span>
+                      </span>
+                    </div>
+                    <div class="phone-media"></div>
+                  </div>
+                </div>
+                <div class="phone-home"></div>
+              </div>
+
+              <ol class="spec-list">
+                <li class="spec-item">
+                  <div class="spec-head">
+                    <span class="spec-title">Swift &amp; SwiftUI</span>
+                    <span class="spec-num" aria-hidden="true">01</span>
+                  </div>
+                  <p class="spec-desc">Built iOS features using Swift and SwiftUI, including user profiles, feeds, and content sharing.</p>
+                </li>
+                <li class="spec-item">
+                  <div class="spec-head">
+                    <span class="spec-title">Native iOS &amp; Android</span>
+                    <span class="spec-num" aria-hidden="true">02</span>
+                  </div>
+                  <p class="spec-desc">Developed and maintained native iOS and Android mobile applications for a social media platform.</p>
+                </li>
+                <li class="spec-item">
+                  <div class="spec-head">
+                    <span class="spec-title">Real-time REST APIs</span>
+                    <span class="spec-num" aria-hidden="true">03</span>
+                  </div>
+                  <p class="spec-desc">Integrated mobile apps with backend REST APIs to deliver reliable, real-time social features.</p>
+                </li>
+                <li class="spec-item">
+                  <div class="spec-head">
+                    <span class="spec-title">Store Releases</span>
+                    <span class="spec-num" aria-hidden="true">04</span>
+                  </div>
+                  <p class="spec-desc">Shipped releases to the Apple App Store and Google Play Store, handling testing, debugging, and performance optimization.</p>
+                </li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Education & Credentials -->
+          <article id="exp-education" class="exp-block exp-edu reveal-group">
+            <h3 class="exp-role">Education &amp; Credentials</h3>
+            <ul class="edu-list">
+              <li class="edu-row">
+                <div>
+                  <p class="edu-title">Bachelor's Degree in Electronics Engineering</p>
+                  <p class="edu-org">Kantipur Engineering College, Kathmandu</p>
+                </div>
+                <time class="edu-year" datetime="2024">2024</time>
+              </li>
+              <li class="edu-row">
+                <div>
+                  <p class="edu-title">AWS Certified Cloud Practitioner</p>
+                  <p class="edu-org">Amazon Web Services</p>
+                </div>
+                <span class="edu-year">CERTIFIED</span>
+              </li>
             </ul>
           </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="row" aria-labelledby="education">
-        <h2 id="education">Education</h2>
-        <div class="stack">
-          <article class="entry">
-            <h3>Bachelor's Degree in Electronics Engineering</h3>
-            <p class="meta"><span>Kantipur Engineering College, Kathmandu</span><span><time datetime="2024">2024</time></span></p>
-          </article>
-          <article class="entry">
-            <h3>AWS Certified Cloud Practitioner</h3>
-            <p class="meta"><span>Amazon Web Services</span></p>
-          </article>
-        </div>
-      </section>
+    <!-- Page 3: Featured Project — tui-tui (matches Scene 3) -->
+    <section id="projects" class="band band--projects" tabindex="-1" aria-labelledby="projects-heading">
+      <div class="container swiss-grid">
+        <div class="col-left project-meta reveal-group">
+          <p class="section-index">02</p>
+          <h2 id="projects-heading" class="section-title">Featured Project</h2>
 
-      <section class="row" aria-labelledby="projects">
-        <h2 id="projects">Projects</h2>
-        <div class="stack">
-          <article class="entry">
-            <h3><a href="https://github.com/mr-nitesh-poudel/tui-tui">tui-tui</a></h3>
-            <p class="meta"><span>Rust, iroh, Tokio, Ratatui</span><span><time datetime="2026">2026</time></span></p>
-            <p>Peer-to-peer terminal chess and Wordle. Players connect with a short code, with no central server.</p>
-            <ul>
-              <li>Built serverless matchmaking with iroh and the Mainline DHT, secured with Argon2id and SPAKE2.</li>
-              <li>Added a Stockfish bot, game analysis, and in-game chat; shipped via Homebrew.</li>
-            </ul>
-            <p>Install: <code>brew install mr-nitesh-poudel/tap/tuitui</code></p>
-          </article>
-          <p>More of my work is on <a href="https://github.com/mr-nitesh-poudel">GitHub</a>.</p>
-        </div>
-      </section>
+          <div class="project-detail">
+            <h3 class="project-name">
+              <a href="https://github.com/mr-nitesh-poudel/tui-tui">tui-tui</a>
+            </h3>
+            <p class="project-stack">Rust · iroh · Tokio · Ratatui</p>
+            <p class="project-year"><time datetime="2026">2026</time> · Open Source · Homebrew</p>
 
-      <section class="row" aria-labelledby="writing">
-        <h2 id="writing">Writing</h2>
-        <div class="stack">
-          <div class="entry">
-            <ul>
-              <li><a href="notes/serverless-p2p-matchmaking-rust.html">Serverless P2P Matchmaking in Rust with iroh and SPAKE2</a></li>
-              <li><a href="notes/laravel-postgres-redis-high-traffic.html">Keeping Laravel, SQL, and Redis Fast Under High Traffic</a></li>
-              <li><a href="notes/zero-dependency-games-strict-csp.html">Building 12 Zero-Dependency Browser Games Under Strict CSP</a></li>
-            </ul>
+            <div class="highlights-box">
+              <p class="highlights-label">HIGHLIGHTS</p>
+              <ul>
+                <li>Serverless Mainline DHT</li>
+                <li>Argon2id + SPAKE2 auth</li>
+                <li>Stockfish bot &amp; analysis</li>
+                <li>In-game chat &amp; Wordle</li>
+              </ul>
+            </div>
+
+            <p class="project-more">
+              <a href="https://github.com/mr-nitesh-poudel">More of my work on GitHub →</a>
+            </p>
           </div>
-          <p><a href="notes/">All notes</a></p>
         </div>
-      </section>
 
-      <section class="row" aria-labelledby="skills">
-        <h2 id="skills">Skills</h2>
-        <dl class="skills">
-          <dt>Languages</dt>
-          <dd>PHP, JavaScript, TypeScript, Swift, Rust, SQL</dd>
-          <dt>Frameworks</dt>
-          <dd>Laravel, Vue.js, React, Inertia.js, SwiftUI</dd>
-          <dt>Databases and caching</dt>
-          <dd>MySQL, PostgreSQL, Redis</dd>
-          <dt>Cloud</dt>
-          <dd>Amazon Web Services (AWS)</dd>
-          <dt>Areas</dt>
-          <dd>Full-stack web development, backend development, frontend development, payment integration, iOS and Android development</dd>
-        </dl>
-      </section>
+        <div class="col-right reveal-group">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="terminal-title">tuitui — serverless p2p terminal</span>
+              <div class="terminal-actions">
+                <button type="button" id="copy-brew" class="term-btn">Copy</button>
+                <button type="button" id="replay-tui" class="term-btn">Replay</button>
+              </div>
+            </div>
 
-      <section class="row" aria-labelledby="contact">
-        <h2 id="contact">Contact</h2>
-        <dl class="contact">
-          <dt>Email</dt>
-          <!--email_off--><dd><a href="mailto:contact@niteshpoudel.com">contact@niteshpoudel.com</a></dd><!--/email_off-->
-          <dt>GitHub</dt>
-          <dd><a href="https://github.com/mr-nitesh-poudel">mr-nitesh-poudel</a></dd>
-          <dt>Phone</dt>
-          <dd><a href="tel:+9779811088641">+977 9811088641</a></dd>
-        </dl>
-      </section>
-    </main>
+            <div class="terminal-body">
+              <div class="term-prompt">
+                <span class="term-sigil" aria-hidden="true">$</span>
+                <code id="tui-cmd">brew install mr-nitesh-poudel/tap/tuitui</code><span class="term-cursor" aria-hidden="true"></span>
+              </div>
+              <div id="tui-installed" class="term-output">
+                <span class="term-check" aria-hidden="true">✓</span>
+                <span>Installed tuitui</span>
+                <span class="term-dim">(zero central servers)</span>
+              </div>
 
-    <footer>
-      <p>© 2026 Nitesh Poudel</p>
-      <a href="games/">Games</a>
-    </footer>
+              <div class="tui-split">
+                <!-- Left Pane: 8x8 Chessboard (static final state rendered by default for no-JS & reduced-motion) -->
+                <div class="tui-pane tui-pane--board">
+                  <div class="tui-pane-head">
+                    <span>┌─ P2P CHESS ─┐</span>
+                    <span id="chess-notation" class="chess-notation">1. e4 e5 2. Nf3</span>
+                  </div>
+                  <div class="chess-wrap">
+                    <div class="chess-ranks" aria-hidden="true">
+                      <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+                    </div>
+                    <div id="chess-board" class="chess-board" role="img" aria-label="Terminal chessboard demonstrating opening moves 1. e4 e5 2. Nf3">
+                      <span class="sq sq--light sq--black">♜</span><span class="sq sq--dark sq--black">♞</span><span class="sq sq--light sq--black">♝</span><span class="sq sq--dark sq--black">♛</span><span class="sq sq--light sq--black">♚</span><span class="sq sq--dark sq--black">♝</span><span class="sq sq--light sq--black">♞</span><span class="sq sq--dark sq--black">♜</span>
+                      <span class="sq sq--dark sq--black">♟</span><span class="sq sq--light sq--black">♟</span><span class="sq sq--dark sq--black">♟</span><span class="sq sq--light sq--black">♟</span><span class="sq sq--dark"></span><span class="sq sq--light sq--black">♟</span><span class="sq sq--dark sq--black">♟</span><span class="sq sq--light sq--black">♟</span>
+                      <span class="sq sq--light"></span><span class="sq sq--dark"></span><span class="sq sq--light"></span><span class="sq sq--dark"></span><span class="sq sq--light"></span><span class="sq sq--dark"></span><span class="sq sq--light"></span><span class="sq sq--dark"></span>
+                      <span class="sq sq--dark"></span><span class="sq sq--light"></span><span class="sq sq--dark"></span><span class="sq sq--light"></span><span class="sq sq--dark sq--black">♟</span><span class="sq sq--light"></span><span class="sq sq--dark"></span><span class="sq sq--light"></span>
+                      <span class="sq sq--light"></span><span class="sq sq--dark"></span><span class="sq sq--light"></span><span class="sq sq--dark"></span><span class="sq sq--light sq--white">♙</span><span class="sq sq--dark"></span><span class="sq sq--light"></span><span class="sq sq--dark"></span>
+                      <span class="sq sq--dark"></span><span class="sq sq--light"></span><span class="sq sq--dark"></span><span class="sq sq--light"></span><span class="sq sq--dark"></span><span class="sq sq--light sq--white is-highlight">♘</span><span class="sq sq--dark"></span><span class="sq sq--light"></span>
+                      <span class="sq sq--light sq--white">♙</span><span class="sq sq--dark sq--white">♙</span><span class="sq sq--light sq--white">♙</span><span class="sq sq--dark sq--white">♙</span><span class="sq sq--light"></span><span class="sq sq--dark sq--white">♙</span><span class="sq sq--light sq--white">♙</span><span class="sq sq--dark sq--white">♙</span>
+                      <span class="sq sq--dark sq--white">♖</span><span class="sq sq--light sq--white">♘</span><span class="sq sq--dark sq--white">♗</span><span class="sq sq--light sq--white">♕</span><span class="sq sq--dark sq--white">♔</span><span class="sq sq--light sq--white">♗</span><span class="sq sq--dark is-highlight"></span><span class="sq sq--light sq--white">♖</span>
+                    </div>
+                  </div>
+                  <div class="chess-files" aria-hidden="true">
+                    <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+                  </div>
+                </div>
+
+                <!-- Right Pane: P2P Telemetry -->
+                <div class="tui-pane tui-pane--telemetry">
+                  <div class="tui-pane-head">
+                    <span>┌─ PEER TELEMETRY ─┐</span>
+                    <span>CONNECTED</span>
+                  </div>
+                  <dl class="telemetry-list">
+                    <div class="telemetry-row telemetry-row--1">
+                      <dt>ROOM CODE</dt>
+                      <dd class="is-bright">KTM-849</dd>
+                    </div>
+                    <div class="telemetry-row telemetry-row--2">
+                      <dt>TRANSPORT</dt>
+                      <dd>iroh QUIC + Mainline DHT</dd>
+                    </div>
+                    <div class="telemetry-row telemetry-row--3">
+                      <dt>SECURITY</dt>
+                      <dd class="is-bright">Argon2id + SPAKE2 [OK]</dd>
+                    </div>
+                    <div class="telemetry-row telemetry-row--4">
+                      <dt>MODES</dt>
+                      <dd>Chess · Wordle · Stockfish</dd>
+                    </div>
+                    <div class="telemetry-row telemetry-row--5">
+                      <dt>SERVER</dt>
+                      <dd class="is-bright">NONE (PEER-TO-PEER)</dd>
+                    </div>
+                  </dl>
+                  <div class="telemetry-foot">
+                    <span>PEER E2E: <strong class="e2e-dot">●</strong> <strong>ACTIVE</strong></span>
+                    <span>RTT: 14ms</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="terminal-caption">
+            Peer-to-peer terminal chess and Wordle — connect with a short code, <strong>no central server</strong>.
+            <a href="https://github.com/mr-nitesh-poudel/tui-tui">View source →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: Writing (matches Scene 4 essays, no games) -->
+    <section id="writing" class="band band--writing" tabindex="-1" aria-labelledby="writing-heading">
+      <div class="container swiss-grid">
+        <div class="col-left reveal-group">
+          <p class="section-index">03</p>
+          <h2 id="writing-heading" class="section-title">Writing</h2>
+          <p class="section-blurb">Engineering notes on peer-to-peer Rust systems and high-traffic Laravel backends.</p>
+          <p class="section-link">
+            <a href="notes/">All notes →</a>
+          </p>
+        </div>
+
+        <div class="col-right reveal-group">
+          <div class="writing-head">
+            <span>SELECTED WRITING</span>
+            <span>niteshpoudel.com/notes</span>
+          </div>
+
+          <ol class="essay-list">
+            <li class="essay-item">
+              <a class="essay-link" href="notes/serverless-p2p-matchmaking-rust.html">
+                <span class="essay-num" aria-hidden="true">01</span>
+                <div class="essay-body">
+                  <h3 class="essay-title">Serverless P2P Matchmaking in Rust with iroh and SPAKE2</h3>
+                  <p class="essay-meta">Rust · iroh · Mainline DHT · Argon2id · SPAKE2</p>
+                  <p class="essay-desc">How tui-tui pairs two terminal players with a short code and zero central server, backed by Tokio, Ratatui, and local Stockfish analysis.</p>
+                </div>
+                <span class="essay-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="essay-item">
+              <a class="essay-link" href="notes/laravel-postgres-redis-high-traffic.html">
+                <span class="essay-num" aria-hidden="true">02</span>
+                <div class="essay-body">
+                  <h3 class="essay-title">Keeping Laravel, SQL, and Redis Fast Under High Traffic</h3>
+                  <p class="essay-meta">Laravel · MySQL · PostgreSQL · Redis · AWS</p>
+                  <p class="essay-desc">Practical patterns for eliminating N+1 queries, avoiding Redis stampedes, handling payment webhooks idempotently, and staying observable on AWS.</p>
+                </div>
+                <span class="essay-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 5: Stack & Contact Closing Lockup (matches Scene 5) -->
+    <section id="contact" class="band band--outro" tabindex="-1" aria-labelledby="stack-heading">
+      <div class="container outro-layout">
+        <div class="stack-block reveal-group">
+          <h2 id="stack-heading" class="stack-eyebrow">CORE STACK &amp; INFRASTRUCTURE</h2>
+          <ul class="stack-matrix" aria-label="Core technologies">
+            <li>PHP</li>
+            <li>Laravel</li>
+            <li>Vue.js</li>
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>Rust</li>
+            <li>Swift</li>
+            <li>SwiftUI</li>
+            <li>PostgreSQL</li>
+            <li>MySQL</li>
+            <li>Redis</li>
+            <li>AWS</li>
+          </ul>
+
+          <dl class="skills-extra">
+            <div>
+              <dt>Additional</dt>
+              <dd>JavaScript, Inertia.js, SQL</dd>
+            </div>
+            <div>
+              <dt>Areas</dt>
+              <dd>Full-stack web development, backend development, frontend development, payment integration, iOS and Android development</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lockup reveal-group">
+          <p class="lockup-name">Nitesh Poudel</p>
+          <div class="lockup-rule" aria-hidden="true"></div>
+          <p class="lockup-url">
+            <a href="https://niteshpoudel.com/">niteshpoudel.com</a>
+          </p>
+
+          <dl class="contact-strip">
+            <div class="contact-item">
+              <dt class="visually-hidden">Email</dt>
+              <!--email_off--><dd><a href="mailto:contact@niteshpoudel.com">contact@niteshpoudel.com</a></dd><!--/email_off-->
+            </div>
+            <span class="contact-sep" aria-hidden="true">·</span>
+            <div class="contact-item">
+              <dt class="visually-hidden">GitHub</dt>
+              <dd><a href="https://github.com/mr-nitesh-poudel">github.com/mr-nitesh-poudel</a></dd>
+            </div>
+            <span class="contact-sep" aria-hidden="true">·</span>
+            <div class="contact-item">
+              <dt class="visually-hidden">Phone</dt>
+              <dd><a href="tel:+9779811088641">+977 9811088641</a></dd>
+            </div>
+          </dl>
+
+          <footer class="site-footer">
+            <p>© 2026 Nitesh Poudel · Kathmandu, Nepal</p>
+            <div class="footer-links">
+              <a href="notes/">Notes</a>
+              <a href="#hero">Back to top ↑</a>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Persistent Swiss Bottom Chrome -->
+  <div class="chrome-bottom">
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress"></div>
+    </div>
+    <span class="crosshair crosshair--bl" aria-hidden="true"></span>
+    <span class="crosshair crosshair--br" aria-hidden="true"></span>
+    <div class="chrome-inner">
+      <span class="chrome-domain">niteshpoudel.com</span>
+      <div class="chrome-bottom-right">
+        <span id="section-counter" class="chrome-counter" aria-live="off">01 / 05</span>
+        <button type="button" id="motion-toggle" class="chrome-btn">Pause motion</button>
+      </div>
+    </div>
   </div>
 </body>
 </html>

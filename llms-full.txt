@@ -43,38 +43,11 @@ Kathmandu, Nepal
 - Built serverless matchmaking with iroh and the Mainline DHT, secured with Argon2id and SPAKE2.
 - Added a Stockfish bot, game analysis, and in-game chat; shipped via Homebrew.
 
-### Zero-Dependency Browser Games
-
-- **Hub:** https://niteshpoudel.com/games/
-- **Overview:** A collection of 12 minimalist, zero-build, zero-dependency browser games built with vanilla HTML, CSS, and native ES modules under a shared shell (`games/shared/`).
-
-#### Puzzle & Logic
-
-- [Tic-Tac-Toe](https://niteshpoudel.com/games/tic-tac-toe/): Two-player local mode or play against a Minimax AI with Easy and Unbeatable levels.
-- [Five Letters](https://niteshpoudel.com/games/five-letters/): Guess the hidden 5-letter word in six tries. Includes Daily and Unlimited modes.
-- [Minesweeper](https://niteshpoudel.com/games/minesweeper/): Classic mine-clearing grid with Beginner, Intermediate, and Expert boards.
-- [2048](https://niteshpoudel.com/games/2048/): Slide and merge matching tiles on a 4×4 grid to reach 2048.
-- [Lights Out](https://niteshpoudel.com/games/lights-out/): Toggle a 5×5 grid of lights and their orthogonal neighbors until all are dark.
-- [Memory Match](https://niteshpoudel.com/games/memory/): Flip minimalist symbol cards to match all pairs in as few moves as possible.
-
-#### Classic Arcade
-
-- [Snake](https://niteshpoudel.com/games/snake/): Guide the snake across a monochrome grid, collect food, and avoid collisions.
-- [Pong](https://niteshpoudel.com/games/pong/): Retro paddle tennis against an adaptive AI opponent. First to 7 wins.
-- [Breakout](https://niteshpoudel.com/games/breakout/): Clear rows of bricks with angled paddle rebounds and multiple stages.
-
-#### Dev & Interactive Toys
-
-- [Typing Test](https://niteshpoudel.com/games/typing/): Measure your typing speed (WPM) and accuracy on plain words or code snippets.
-- [Reaction Time](https://niteshpoudel.com/games/reaction/): Five-round millisecond reflex benchmark tracking average and personal best.
-- [Game of Life](https://niteshpoudel.com/games/life/): Conway's cellular automaton sandbox with drawing tools, speed control, and presets.
-
 ## Technical Notes
 
 - [All Notes](https://niteshpoudel.com/notes/): Index of technical writing on niteshpoudel.com.
 - [Serverless P2P Matchmaking in Rust with iroh and SPAKE2](https://niteshpoudel.com/notes/serverless-p2p-matchmaking-rust.html): Covers how `tui-tui` connects players using a short code via iroh, the Mainline DHT, Argon2id, and SPAKE2 with no central server.
 - [Keeping Laravel, SQL, and Redis Fast Under High Traffic](https://niteshpoudel.com/notes/laravel-postgres-redis-high-traffic.html): Covers backend service design, SQL query optimization across MySQL and PostgreSQL, and Redis caching for high-traffic Laravel applications.
-- [Building 12 Zero-Dependency Browser Games Under Strict CSP](https://niteshpoudel.com/notes/zero-dependency-games-strict-csp.html): Covers structuring 12 vanilla HTML, CSS, and ES module browser games with Trusted-Types-safe DOM helpers and no inline JavaScript.
 
 ## Skills
 
